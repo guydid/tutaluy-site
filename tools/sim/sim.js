@@ -1,5 +1,5 @@
 /* 3D view of the hanging strawberry gutters. Geometry is rebuilt from the dimensions of the CAD model
-   "תעלות תות תלויות על קשת" (mm, z up, y along the tunnel). Build: npm run build -> assets/sim.js */
+   "תעלות תות תלויות על קשת" and "תעלות תות על מתקן עומד" (mm, z up, y along the tunnel). Build: npm run build -> assets/sim.js */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Fog, Group, Mesh, InstancedMesh, Matrix4, Vector2, Vector3, Quaternion,
   BufferGeometry, BufferAttribute, BoxGeometry, CylinderGeometry, TorusGeometry, LatheGeometry, OctahedronGeometry, TubeGeometry,
@@ -29,7 +29,7 @@ function start() {
   const scene = new Scene(), camera = new PerspectiveCamera(42, 1, .05, 140);
   scene.fog = new Fog(0, 38, 105);
   const world = new Group(); world.rotation.x = -Math.PI / 2; world.scale.setScalar(.001); scene.add(world);
-  const plants = new Group(); world.add(plants);
+  const hanging = new Group(); world.add(hanging); let standing = null; const plants = [];
 
   /* ---------- dimensions ---------- */
   const PITCH = 664.33, ROWS = 14, BAY = 3000, ARCHES = 13, LEN = 36000, HALF = 5000, WALL = 2200, RIDGE = 4500, TZ = 1600, BAR = 400, SPREAD = 1500, BEAM = 2150;
@@ -91,7 +91,8 @@ function start() {
   const tie = x => { const z = archZ(x); return [rod(V(x, 0, BEAM + 30), V(x, 0, z - 30), 16), box(110, 40, 5, x, 0, BEAM + 33)]; };
   const strut = (bx, ax, f) => { const z = archZ(ax); return [rod(V(bx, 47 * f, BEAM), V(ax, 47 * f, z), 16), rod(V(bx, 20 * f, BEAM), V(bx, 70 * f, BEAM), 6, 6), rod(V(ax, 30 * f, z), V(ax, 70 * f, z), 6, 6)]; };
   add(merge([...pair(half), box(2 * HALF - 66, 40, 60, 0, 0, BEAM),
-    ...[...tie(PITCH * 2), ...tie(PITCH * 5), ...strut(PITCH * 5, PITCH * 2 + 95, 1), ...strut(PITCH * 5, 4500, -1)].flatMap(pair)]), M.steel, archAt);
+    ...[...tie(PITCH * 2), ...tie(PITCH * 5)].flatMap(pair)]), M.steel, archAt);
+  add(merge([...strut(PITCH * 5, PITCH * 2 + 95, 1), ...strut(PITCH * 5, 4500, -1)].flatMap(pair)), M.steel, archAt, hanging);
   const sl = Math.tan(rad(8)) * 160;
   const band = x => { const s = (x - cx) / r2, d = V(Math.sqrt(1 - s * s), 0, -s).multiplyScalar(23), c = V(x, 0, archZ(x)); return rod(c.clone().sub(d), c.clone().add(d), 36.5, 14); };
   const eyeZ = x => archZ(x) - 33.5 / Math.sqrt(1 - ((x - cx) / r2) ** 2) - 34;
@@ -101,7 +102,8 @@ function start() {
   const eyes = Array.from({ length: ROWS / 2 }, (_, i) => PITCH * (i + .5));
   add(merge([rod(V(-160, 0, RIDGE - sl), V(0, 0, RIDGE), 36.5, 12), rod(V(0, 0, RIDGE), V(160, 0, RIDGE - sl), 36.5, 12),
     ...[rod(V(HALF, 0, BEAM - 27), V(HALF, 0, BEAM + 27), 36, 14), box(150, 6, 54, HALF - 95, 23.5, BEAM), box(150, 6, 54, HALF - 95, -23.5, BEAM),
-      band(PITCH * 2), band(PITCH * 5), ...eyes.flatMap(x => [band(x), tongue(x)])].flatMap(pair)]), M.dark, archAt);
+      band(PITCH * 2), band(PITCH * 5)].flatMap(pair)]), M.dark, archAt);
+  add(merge(eyes.flatMap(x => [band(x), tongue(x)]).flatMap(pair)), M.dark, archAt, hanging);
   const sx = cx + (r2 - 51) * sT, sz = cz + (r2 - 51) * cT;
   const post = (x, y) => rod(V(x, y, 0), V(x, y, BEAM - 30), 30, 12), brace = (x, y, s) => rod(V(x, y, 250), V(x, y + s * BAY, 2000), 16);
   add(merge([[0, RIDGE - 54], [sx, sz], [-sx, sz]].map(([x, z]) => rod(V(x, -50, z), V(x, LEN + 50, z), 16))
@@ -112,12 +114,12 @@ function start() {
   const T = [[81.07, -9.8], [81.07, -1.1], [66.67, -1.1], [63.9, -25.3], [59.4, -25.3], [56.1, -50.2], [46.3, -52.8], [44.9, -54.6], [42.2, -55.5], [37.9, -89.19], [24.3, -89.19], [19.8, -52.23], [10.9, -52.23], [6.3, -89.19]];
   const profile = T.concat(T.slice().reverse().map(([x, z]) => [-x, z]));
   /* rotateX(90deg) sends the shape's y to z and the extrusion to -y */
-  add(alongY(outline(profile, 2.2), LEN + 120, -60), M.pvc, each(ROWS, 1, i => [rowX(i), 0, TZ]));
+  
   const w = 84.17, S = [[2.4, 150], [2.4, 125], [w, 53], [w, -58], [45.6, -58], [45.6, -92]];
   const clampAt = each(ROWS, 24, (i, k) => [rowX(i), Math.floor(k / 2) * BAY + (k % 2 ? 2250 : 750), TZ]);
-  add(alongY(outline(S.concat(S.slice().reverse().map(([x, z]) => [-x, z])), 2.8), 25, -12.5), M.clamp, clampAt);
+  add(alongY(outline(S.concat(S.slice().reverse().map(([x, z]) => [-x, z])), 2.8), 25, -12.5), M.clamp, clampAt, hanging);
   add(merge([rod(V(0, -759, BAR), V(0, 759, BAR), 2, 6), ...[-759, 759].flatMap(y => [rod(V(0, y, BAR), V(16, y, BAR), 2, 6), rod(V(16, y, BAR), V(16, y, BAR - 14), 2, 6)])]),
-    M.steel, each(ROWS, 12, (i, k) => [rowX(i), k * BAY + 1500, TZ]));
+    M.steel, each(ROWS, 12, (i, k) => [rowX(i), k * BAY + 1500, TZ]), hanging);
   const LINK = new TorusGeometry(3.6, 1.2, 4, 8).scale(1, 1.7, 1), QUICK = new TorusGeometry(6.2, 1.8, 5, 12).scale(1, 2.2, 1);
   const chain = (a, b) => {
     const dir = b.clone().sub(a).normalize(), q = new Quaternion().setFromUnitVectors(UP, dir), out = [];
@@ -127,16 +129,16 @@ function start() {
     for (let j = 0; j < 6; j++) { put(LINK, at(29 + j * 12.2), j % 2 ? 0 : Math.PI / 2); put(LINK, at(n - 29 - j * 12.2), j % 2 ? 0 : Math.PI / 2); }
     return out.concat(strip(at(98), at(n - 98)));
   };
-  add(merge(chain(V(0, 0, BAR - 2), V(0, 0, 135))), M.chain, clampAt);
+  add(merge(chain(V(0, 0, BAR - 2), V(0, 0, 135))), M.chain, clampAt, hanging);
   eyes.forEach(x => {
     const a = V(0, 48, eyeZ(x) - 4), b = V(0, SPREAD / 2, TZ + BAR), leg = merge(chain(a, b)), back = leg.clone().rotateZ(Math.PI);
-    add(leg, M.chain, each(2, 12, (s, k) => [s ? x : -x, k * BAY, 0]));
-    add(back, M.chain, each(2, 12, (s, k) => [s ? x : -x, (k + 1) * BAY, 0]));
+    add(leg, M.chain, each(2, 12, (s, k) => [s ? x : -x, k * BAY, 0]), hanging);
+    add(back, M.chain, each(2, 12, (s, k) => [s ? x : -x, (k + 1) * BAY, 0]), hanging);
   });
 
   /* ---------- bags and plants ---------- */
   const B = [[-50, -48], [50, -48], [56, -27], [61, -21], [63.5, 0], [60, 26], [34, 46], [-34, 46], [-60, 26], [-63.5, 0], [-61, -21], [-56, -27]];
-  add(alongY(new Shape(B.map(p => new Vector2(...p))), 990, 5), M.bag, each(ROWS, 36, (i, j) => [rowX(i), j * 1000, TZ]));
+  
   const BLADE = [[3, 0], [3, 44], [25, 40], [37, 56], [29, 76], [14, 78], [11, 100], [0, 110], [-11, 100], [-14, 78], [-29, 76], [-37, 56], [-25, 40], [-3, 44], [-3, 0]];
   const LOW = [[3, 0], [34, 54], [0, 110], [-34, 54], [-3, 0]];
   const paint = (g, c) => { const n = g.attributes.position.count, a = new Float32Array(n * 3); for (let i = 0; i < n; i++) c.toArray(a, i * 3); g.setAttribute('color', new BufferAttribute(a, 3)); return g; };
@@ -152,10 +154,40 @@ function start() {
   const berries = full => mergeGeometries(BERRIES.map(p => (full
     ? new LatheGeometry([[0, 39], [5, 36], [12, 26], [15, 12], [10, 2], [0, 0]].reverse().map(q => new Vector2(...q)), 9).rotateX(-Math.PI / 2).scale(1, 1, 1)
     : new OctahedronGeometry(15, 0).scale(1, 1, 1.4).translate(0, 0, -18)).translate(...p)).map(plain));
-  const near = 12, cells = (a, b) => { const r = []; for (let i = 0; i < ROWS; i++) for (let j = a; j < b; j++) { const m = new Matrix4(); /* turn every other metre so the planting does not repeat */
-    if ((i + j) % 2) m.makeRotationZ(Math.PI).setPosition(rowX(i), (j + 1) * 1000, TZ); else m.makeTranslation(rowX(i), j * 1000, TZ); r.push(m); } return r; };
-  add(metre(BLADE, true), M.leaf, cells(0, near), plants).receiveShadow = false; add(berries(true), M.berry, cells(0, near), plants, false);
-  add(metre(LOW, false), M.leaf, cells(near, 36), plants).receiveShadow = false; add(berries(false), M.berry, cells(near, 36), plants, false);
+  const G = { gutter: alongY(outline(profile, 2.2), LEN + 120, -60), bag: alongY(new Shape(B.map(p => new Vector2(...p))), 990, 5), leaf: metre(BLADE, true), leafFar: metre(LOW, false), berry: berries(true), berryFar: berries(false) };
+  const grow = (group, xs, z) => {  /* gutters at these x, rim at height z, full of bags and plants */
+    const near = 12, green = new Group(); group.add(green); plants.push(green);
+    const cells = (a, b) => { const r = []; xs.forEach((x, i) => { for (let j = a; j < b; j++) { const m = new Matrix4(); /* turn every other metre so the planting does not repeat */
+      if ((i + j) % 2) m.makeRotationZ(Math.PI).setPosition(x, (j + 1) * 1000, z); else m.makeTranslation(x, j * 1000, z); r.push(m); } }); return r; };
+    add(G.gutter, M.pvc, xs.map(x => [x, 0, z]), group);
+    add(G.bag, M.bag, each(xs.length, 36, (i, j) => [xs[i], j * 1000, z]), group);
+    add(G.leaf, M.leaf, cells(0, near), green).receiveShadow = false; add(G.berry, M.berry, cells(0, near), green, false);
+    add(G.leafFar, M.leaf, cells(near, 36), green).receiveShadow = false; add(G.berryFar, M.berry, cells(near, 36), green, false);
+  };
+  grow(hanging, Array.from({ length: ROWS }, (_, i) => rowX(i)), TZ);
+
+  /* ---------- standing version: a post in a ground socket every 1.5 m, two bent arms, a gutter on each ---------- */
+  const POST = 900, STRUT = 640, OFF = 212.5, RIM = POST - 50 + 90.3, standX = i => (i - 2.5) * 1500;
+  const buildStand = () => {
+    const g = new Group(); world.add(g);
+    const at = each(6, 24, (i, k) => [standX(i), 757 + k * 1500, 0]), top = POST - 20, low = top - 35, inn = OFF - 50, out = OFF + 50;
+    const bend = (pts, rad) => {  /* round the corners of the bent rod */
+      const v = pts.map(p => V(p[0], 0, p[1])), path = [v[0]];
+      for (let i = 1; i < v.length - 1; i++) {
+        const a = v[i - 1].clone().sub(v[i]), b = v[i + 1].clone().sub(v[i]), k = Math.min(rad, a.length() * .45, b.length() * .45);
+        const p = v[i].clone().addScaledVector(a.normalize(), k), q = v[i].clone().addScaledVector(b.normalize(), k);
+        path.push(p, p.clone().add(q).multiplyScalar(.25).addScaledVector(v[i], .5), q);
+      }
+      path.push(v[v.length - 1]);
+      return path.slice(1).flatMap((p, i) => { const d = p.clone().sub(path[i]).normalize(); return [rod(path[i].clone().addScaledVector(d, -.8), p.clone().addScaledVector(d, .8), 5, 8)]; });
+    };
+    const arm = merge(bend([[8, top - 18], [8, top], [inn, top], [inn, low], [out, low], [out, top], [out + 22, top], [out + 22, low + 5], [27, STRUT], [4, STRUT]], 10));
+    add(merge(pair(arm)), M.dark, at, g);
+    add(merge([box(35, 35, POST, 0, 0, POST / 2)]), M.steel, at, g);
+    add(merge([box(40, 40, 200, 0, 0, 100), ...[50, 150].flatMap(z => [rod(V(0, -29, z), V(0, 29, z), 4, 8), rod(V(0, -26, z), V(0, -20, z), 7.5, 6), rod(V(0, 20, z), V(0, 27, z), 7.5, 6)])]), M.clamp, at, g);
+    grow(g, Array.from({ length: 12 }, (_, i) => standX(i >> 1) + (i % 2 ? OFF : -OFF)), RIM);
+    return g;
+  };
 
   /* ---------- ground and light ---------- */
   add(new PlaneGeometry(2 * HALF + 700, LEN + 900).translate(0, LEN / 2, 0), M.ground, null, world, false);
@@ -173,12 +205,19 @@ function start() {
   /* ---------- views ---------- */
   const at = (x, y, z) => V(x / 1000, z / 1000, -y / 1000);
   const aisle = rowX(7) - PITCH / 2;
-  const VIEWS = {
-    all: { p: at(9000, -8200, 5600), t: at(200, 8800, 900), fit: 19 },
+  const ALL = { p: at(9000, -8200, 5600), t: at(200, 8800, 900), fit: 19 };
+  const SETS = { hang: {
+    all: ALL,
     rows: { p: at(aisle, 260, 1960), t: at(aisle, 5200, 1700), fit: 0 },
     hang: { p: at(6350, 4950, 2420), t: at(4318, 4480, 2130), fit: 1.9 },
     gutter: { p: at(rowX(7) + 540, -640, 1880), t: at(rowX(7), 130, 1600), fit: .8 }
-  };
+  }, stand: {
+    all: ALL,
+    rows: { p: at(0, 100, 1560), t: at(0, 5200, 980), fit: 0 },
+    hang: { p: at(330, -470, 560), t: at(750, 757, 730), fit: .75 },
+    gutter: { p: at(20, -760, 1290), t: at(standX(3) - OFF + 60, 120, 900), fit: .95 }
+  } };
+  let type = 'hang', VIEWS = SETS.hang;
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = !still.matches; controls.dampingFactor = .09; controls.maxPolarAngle = Math.PI * .52; controls.minDistance = .35; controls.maxDistance = 48; controls.enableZoom = false; controls.zoomSpeed = .8;
   let queued = false, fly = null, name = 'all';
@@ -207,7 +246,19 @@ function start() {
   let moved = false; controls.addEventListener('start', () => { fly = null; moved = true; host.classList.add('used'); });
   host.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => { moved = false; go(b.dataset.view); }));
   const pb = host.querySelector('[data-plants]');
-  pb.addEventListener('click', () => { plants.visible = !plants.visible; pb.setAttribute('aria-pressed', plants.visible); renderer.shadowMap.needsUpdate = true; draw(); });
+  pb.addEventListener('click', () => { const on = !plants[0].visible; plants.forEach(p => { p.visible = on; }); pb.setAttribute('aria-pressed', on); renderer.shadowMap.needsUpdate = true; draw(); });
+  const show = (t, jump) => {  /* swap the model and keep the chosen view, so the two are easy to compare */
+    type = t; VIEWS = SETS[t];
+    if (t === 'stand' && !standing) { standing = buildStand(); plants[1].visible = plants[0].visible; }
+    hanging.visible = t === 'hang'; if (standing) standing.visible = t === 'stand';
+    host.dataset.type = t; host.querySelectorAll('[data-model]').forEach(b => b.setAttribute('aria-pressed', b.dataset.model === t));
+    canvas.setAttribute('aria-label', (t === 'stand' ? host.dataset.labelStand : host.dataset.label) || '');
+    renderer.shadowMap.needsUpdate = true; moved = false; go(name, jump);
+  };
+  host.querySelectorAll('[data-model]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.model === type) return;
+    show(b.dataset.model); try { const u = new URL(location.href); type === 'stand' ? u.searchParams.set('type', 'stand') : u.searchParams.delete('type'); history.replaceState(null, '', u); } catch (e) { /* preview frames */ }
+  }));
   const zoom = f => { const d = camera.position.clone().sub(controls.target); fly = null; moved = true; d.setLength(Math.min(48, Math.max(.35, d.length() * f))); camera.position.copy(controls.target).add(d); draw(); };
   host.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => zoom(b.dataset.zoom === 'in' ? .78 : 1.28)));
   canvas.addEventListener('keydown', e => {
@@ -233,7 +284,7 @@ function start() {
   }).observe(host.querySelector('.sim-stage'));
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); }); canvas.addEventListener('webglcontextrestored', () => { renderer.shadowMap.needsUpdate = true; draw(); });
-  theme(); go('all', true); host.classList.add('ready');
+  theme(); show(new URLSearchParams(location.search).get('type') === 'stand' ? 'stand' : 'hang', true); host.classList.add('ready');
   const nav = document.querySelector('header nav'), here = nav && nav.querySelector('[aria-current]');
   if (here && nav.scrollWidth > nav.clientWidth) here.scrollIntoView({ inline: 'center', block: 'nearest' });
   host.simInfo = () => renderer.info.render;
