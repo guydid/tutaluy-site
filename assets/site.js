@@ -47,7 +47,7 @@
 
 /* phones: show the WhatsApp/phone dock once the hero has scrolled away */
 (function () {
-  var dock = document.querySelector('.dock'), hero = document.querySelector('.hero');
+  var dock = document.querySelector('.dock'), hero = document.querySelector('.hero, .sim');
   if (!dock || !hero || !('IntersectionObserver' in window)) return;
   new IntersectionObserver(function (e) { dock.classList.toggle('on', !e[0].isIntersecting); }).observe(hero);
 })();

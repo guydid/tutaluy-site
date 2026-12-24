@@ -1,0 +1,38 @@
+/* simulations page: a live 3D model as the opening scene */
+.sim-top{padding:calc(env(safe-area-inset-top,0px) + 118px) 0 0}
+.sim-top h1{font-size:clamp(3.8rem,10vw,8rem);line-height:.82}
+.sim-top .sub{max-width:40ch;font-size:1.15rem;color:var(--ink-2);margin-top:16px}
+.sim{margin-top:clamp(24px,4vw,40px)}
+.sim-stage{position:relative;height:clamp(420px,72svh,820px);background:#1b1f1d;overflow:hidden;isolation:isolate}
+[data-theme=light] .sim-stage{background:#dfe2dd}
+.sim-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease;cursor:grab}
+.sim-stage canvas:active{cursor:grabbing}
+.sim-stage canvas:focus-visible{outline-offset:-4px}
+.sim.ready .sim-stage canvas{opacity:1}
+.sim-msg{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--ink-2)}
+.sim.ready .sim-msg{display:none}
+.sim-msg .no{display:none}
+.sim.failed .sim-msg .no{display:block}.sim.failed .sim-msg .wait{display:none}
+.sim.failed .sim-bar,.sim.failed .sim-zoom{display:none}
+.sim-wake,.sim-done{display:none;position:absolute;z-index:2;border:0;font:inherit;cursor:pointer}
+.sim.touch.ready:not(.live) .sim-wake{display:flex;inset:0;width:100%;background:transparent;align-items:flex-end;justify-content:center;padding:0 0 20px;touch-action:pan-y}
+.sim-pill,.sim-done{min-height:44px;padding:0 1.2em;border-radius:999px;background:rgba(18,20,19,.86);color:#EDEEEA;font-size:.95rem;font-weight:500}
+.sim-pill{display:inline-flex;align-items:center}
+.sim.touch.live .sim-done{display:block;bottom:20px;left:50%;transform:translateX(-50%)}
+.sim-zoom{position:absolute;z-index:3;top:16px;inset-inline-end:16px;display:grid;gap:8px}
+.sim-zoom button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(18,20,19,.86);color:#EDEEEA;font:inherit;font-size:1.4rem;line-height:1;cursor:pointer}
+.sim-bar{display:flex;flex-wrap:wrap;gap:10px;padding-top:18px}
+.sim-bar button{min-height:44px;padding:0 1.15em;border:0;border-radius:999px;background:transparent;color:var(--ink);font:inherit;font-weight:500;cursor:pointer;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 34%,transparent);transition:background-color .2s ease,transform 160ms var(--ease-out)}
+.sim-bar button:active,.sim-zoom button:active{transform:scale(.97)}
+.sim-bar [data-view][aria-pressed=true]{background:var(--coral);color:#121413;box-shadow:none}
+.sim-bar [data-plants]{margin-inline-start:auto}
+.sim-bar [data-plants][aria-pressed=true]::before{content:"✓";margin-inline-end:.45em}
+@media(hover:hover) and (pointer:fine){.sim-bar button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--ink) 9%,transparent)}}
+@media(max-width:600px){.sim-bar{display:grid;grid-template-columns:1fr 1fr}.sim-bar button{padding:0 .5em}.sim-bar [data-plants]{grid-column:1/-1;margin:0}.sim-stage{height:clamp(380px,62svh,560px)}}
+.sim-info{padding:clamp(36px,5vw,56px) 0 clamp(56px,8vw,96px)}
+.sim-info h2{font-size:clamp(2.6rem,5.6vw,4.4rem)}
+.sim-info .chips{margin-top:18px}
+.sim-info .chips span{font-size:.95rem}
+.sim-note{color:var(--ink-2);font-size:.92rem;margin-top:18px}
+@media(prefers-reduced-motion:reduce){.sim-stage canvas{transition:none}}
