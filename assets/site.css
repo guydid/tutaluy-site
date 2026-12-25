@@ -303,3 +303,6 @@ footer .nlink img{height:15px;opacity:.9}
 [data-theme=dark] .stage.gl .callout{background:#2A2E2B}
 .stage.gl .band.hot .callout{background:var(--coral);color:#121413}
 @media(max-width:860px){.lightbox{max-width:min(440px,calc((100svh - 230px) * .79))}}
+/* narrow desktops: longer English labels stay on one line */
+header nav a{white-space:nowrap}
+@media(min-width:901px) and (max-width:1100px){[dir=ltr] header .bar{gap:18px}[dir=ltr] header nav{gap:16px;font-size:.92rem}}
