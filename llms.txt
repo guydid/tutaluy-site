@@ -40,4 +40,4 @@
 ## Tools
 
 - [Calcium buffering calculator (Hebrew)](https://tutaluy.com/calc/): solution volume, injection rate and pulse schedule for coco bags.
-- [NITUR](https://tutaluy.com/nitur/): greenhouse monitoring and irrigation advice. It recommends; the grower approves changes.
+- [NITUR](https://nitur-ai.com/): greenhouse monitoring and irrigation advice. It recommends; the grower approves changes.
