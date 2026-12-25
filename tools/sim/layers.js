@@ -33,8 +33,8 @@ function start() {
 
   /* layer: how high it rises (m), and the point its label's line runs to */
   const LAYERS = {
-    gutter: { up: 0, at: [-.5, -.04, .07] }, bag: { up: .3, at: [-.46, .005, .06] }, drip: { up: .53, at: [-.535, .071, -.048] },
-    plants: { up: .74, at: [-.4, .16, .02] }, fruit: { up: 1.28, at: [-.37, -.07, .11] }
+    gutter: { up: 0, at: [-.5, -.04, .07] }, bag: { up: .3, at: [-.46, 0, .066] }, drip: { up: .53, at: [-.535, .071, 0] },
+    plants: { up: .74, at: [-.48, .15, -.04] }, fruit: { up: 1.28, at: [-.41, -.01, .11] }
   };
   const names = Object.keys(LAYERS), smooth = x => x * x * (3 - 2 * x), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   names.forEach(n => { LAYERS[n].link = stage.querySelector('[data-layer=' + n + ']'); LAYERS[n].lift = 0; });
@@ -48,7 +48,7 @@ function start() {
       l.node.position.set(0, l.up * q, 0); l.q = q;
     });
     if (shown !== p) { shown = p; renderer.shadowMap.needsUpdate = true; }
-    const yaw = -.56 + .1 * e + ty, pitch = .27 - .05 * e, t = Math.tan(cam.fov * Math.PI / 360);
+    const yaw = -.56 + .1 * e + ty, pitch = .3 + .12 * e, t = Math.tan(cam.fov * Math.PI / 360);
     const w = 1.12 + .3 * e, h = .7 + 1.18 * e, cy = .06 + .64 * e, d = Math.max(h / 2 / t, w / 2 / t / cam.aspect) + .2;
     cam.setViewOffset(W, H, -W * .11 * e, 0, W, H);
     cam.position.set(d * Math.sin(yaw) * Math.cos(pitch), cy + d * Math.sin(pitch), d * Math.cos(yaw) * Math.cos(pitch));
@@ -86,15 +86,15 @@ function start() {
     renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); draw();
   }
 
-  /* the logo is laid on the bag's front shoulder, so it follows the film */
+  /* the logo is laid on the bag's front face, between the planting holes, so it follows the film */
   function logos(bag, tex) {
     const film = []; bag.traverse(o => { if (o.isMesh && /film/.test(o.name)) film.push(o); });
-    const ray = new Raycaster(), dir = new Vector3(0, .42, .907), up = new Vector3(0, .907, -.42), nx = 14, ny = 8, w = .15, h = w * 307 / 720;
+    const ray = new Raycaster(), dir = new Vector3(0, .1, .995), up = new Vector3(0, .995, -.1), nx = 14, ny = 8, w = .128, h = w * 307 / 720;
     const mat = new MeshStandardMaterial({ map: tex, transparent: true, roughness: .7, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-    [-.36, -.18, 0, .18, .36].forEach(cx => {
+    [-.3, -.15, 0, .15, .3].forEach(cx => {
       const P = [], U = [], I = []; let miss = false;
       for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
-        const o = new Vector3(cx + (i / nx - .5) * w, .03, .062).addScaledVector(up, (j / ny - .5) * h).addScaledVector(dir, .2);
+        const o = new Vector3(cx + (i / nx - .5) * w, .013, .063).addScaledVector(up, (j / ny - .5) * h).addScaledVector(dir, .2);
         ray.set(o, dir.clone().negate()); const hit = ray.intersectObjects(film, false)[0];
         if (!hit) { miss = true; P.push(0, 0, 0); } else { const q = hit.point.addScaledVector(dir, .0008); P.push(q.x, q.y, q.z); }
         U.push(i / nx, j / ny);
