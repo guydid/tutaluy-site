@@ -13,7 +13,7 @@
 <link rel="alternate" hreflang="en" href="https://tutaluy.com/en/">
 <link rel="alternate" hreflang="x-default" href="https://tutaluy.com/">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261225h">
 </head>
 <body>
 <header><div class="wrap bar">
@@ -37,7 +37,7 @@
       <h2>מה מחזיק<br>תות באוויר.</h2>
       <p>חמש שכבות, ממקור אחד. לחצו על שכבה.</p>
     </div>
-    <div class="stage lightbox" id="stage">
+    <div class="stage lightbox" id="stage" data-model="assets/system.glb" data-logo="assets/img/logo-bag.webp" data-label="מערכת הגידול של תותלוי בתלת־ממד, מפורקת לחמש שכבות. חיצים לסיבוב.">
       <div class="frame">
         <img class="layer l-gutter" src="assets/img/gutter.webp" alt="">
         <img class="layer l-bag" src="assets/img/bag.webp" alt="">
@@ -93,5 +93,6 @@
 <div class="dock" aria-label="יצירת קשר"><a class="btn" href="https://wa.me/972546324746?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%9E%D7%A2%D7%A8%D7%9B%D7%AA%20%D7%92%D7%99%D7%93%D7%95%D7%9C." target="_blank" rel="noopener">וואטסאפ</a><a class="btn ghost" href="tel:+972546324746">חיוג</a></div>
 <script src="assets/theme.js" defer></script>
 <script src="assets/site.js" defer></script>
+<script>(function(){var h=document.getElementById("anatomy");function go(){var s=document.createElement("script");s.src="assets/layers.js";document.body.appendChild(s)}if(!window.IntersectionObserver)return go();var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){o.disconnect();go()}},{rootMargin:"300px"});o.observe(h)})()</script>
 </body>
 </html>

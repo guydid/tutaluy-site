@@ -286,3 +286,18 @@ footer .nlink img{height:15px;opacity:.9}
 [data-theme=light] .chip.on{box-shadow:none}
 /* logos: hidden in day mode until the script has swapped in the dark-ink artwork, so the white wordmark never flashes */
 [data-theme=light] .brand img:not([data-day]),[data-theme=light] .fbrand img:not([data-day]){visibility:hidden}
+
+/* ---------- home: the exploded view in 3D (assets/layers.js). The image layers stay as the fallback until it is ready ---------- */
+.stage.gl .frame{display:none}
+.stage.gl{background:radial-gradient(circle at 60% 35%,#d8d5d2,#bdb9b4)}
+[data-theme=light] .stage.gl{background:radial-gradient(circle at 60% 35%,#dedbd6,#c4c1bb)}
+.stage canvas,.stage.gl>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage canvas{z-index:1;touch-action:pan-y;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.stage canvas:focus-visible{outline-offset:-4px}
+.stage.gl>svg{z-index:2;pointer-events:none;fill:none;stroke:#121413;stroke-width:1}
+.stage.gl .band{inset:0 auto auto 3%;height:auto;z-index:9;will-change:transform}
+.stage.gl .callout{position:static;transform:none;opacity:1;visibility:visible;pointer-events:auto;animation:none;min-height:34px;transition:background-color .2s ease,color .2s ease}
+.stage.gl .callout::after{display:none}
+.stage.gl .band.hot .callout{background:var(--coral);color:#121413}
+@media(max-width:860px){.lightbox{max-width:min(440px,calc((100svh - 230px) * .79))}}
