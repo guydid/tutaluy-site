@@ -1,0 +1,35 @@
+/* guides: long-form reading pages on the site's own palette */
+.guide{padding:clamp(130px,16vw,170px) 0 clamp(56px,8vw,96px)}
+.guide h1{font-size:clamp(3rem,8vw,5.6rem);max-width:16ch;margin-top:10px}
+.crumb{display:flex;gap:10px;color:var(--ink-2);font-size:.95rem}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:.3em}
+.crumb span{align-self:center}
+.guide .answer{font-size:clamp(1.15rem,2.2vw,1.35rem);max-width:58ch;margin-top:20px}
+.guide .meta{color:var(--ink-2);font-size:.9rem;margin-top:14px}
+.gimg{width:100%;aspect-ratio:21/9;object-fit:cover;margin-top:32px}
+@media(max-width:700px){.gimg{aspect-ratio:4/3}}
+.guide .body{max-width:68ch}
+.guide .body section{margin-top:clamp(40px,6vw,60px)}
+.guide .body h2,.more h2{font-size:clamp(2.1rem,4.4vw,3rem)}
+.guide .body h3{font-size:1.1rem;font-weight:600;margin-top:24px}
+.guide .body p{margin-top:12px}
+.guide .body p,.guide .body li{color:var(--ink)}
+.guide .body p a,.guide .body li a{color:inherit;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:.25em}
+.guide ol{margin:20px 0 0;padding-inline-start:1.5em;display:grid;gap:14px}
+.guide ol li::marker{color:var(--coral);font-weight:600}
+.srcs ul{margin:16px 0 0;padding-inline-start:1.2em;display:grid;gap:8px;font-size:.95rem;overflow-wrap:anywhere}
+.tw{overflow-x:auto;margin-top:20px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+caption{text-align:start;color:var(--ink-2);font-size:.9rem;padding-bottom:10px}
+th,td{text-align:start;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+[dir=rtl] th,[dir=rtl] td{padding:12px 0 12px 14px}
+thead th{font-size:.9rem;color:var(--ink-2);font-weight:500}
+tbody th{font-weight:600}
+.more{margin-top:clamp(56px,8vw,88px)}
+.gcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr));gap:24px 16px;margin-top:28px}
+.gcards img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gcards h2,.gcards h3{font:600 1.15rem/1.35 "Rubik",system-ui,sans-serif;margin-top:12px}
+@media(hover:hover) and (pointer:fine){.gcards a:hover :is(h2,h3){text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:.25em}}
+.glinks{border-top:1px solid var(--line);padding:32px 0}
+.glinks .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
+.glinks a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:.3em}

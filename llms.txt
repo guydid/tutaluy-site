@@ -1,0 +1,43 @@
+# Tutaluy (תותלוי)
+
+> Tutaluy Ltd. (תותלוי בע"מ) supplies soilless growing systems for strawberries and vegetables: hanging gutters, coco and perlite grow bags, fertigation, strawberry plants and variety trials. Based in Moshav Achituv, Israel. Site in Hebrew and English.
+
+- Contact: +972-54-632-4746 (phone and WhatsApp), info@tutaluy.com
+- Address: HaRimon 91, Moshav Achituv, Israel
+- Strawberry coco bag: 11 planting holes per metre. Vegetable coco bag: 4 or 5 holes; 18, 23 or 27 litres.
+- Prices are not published. Quotes depend on crop and area; ask by phone, WhatsApp or email.
+
+## Guides (English)
+
+- [Hanging strawberries: what a dunam needs](https://tutaluy.com/en/guides/hanging-strawberry.html): What it takes to set up 1,000 m² of hanging strawberries in soilless media: gutter metres, plants, substrate, irrigation and drainage, with figures and sources.
+- [How many strawberry plants per metre and per dunam](https://tutaluy.com/en/guides/plants-per-dunam.html): How many strawberry plants you need per metre of gutter and per 1,000 m², by gutter spacing. Table, formula and worked example.
+- [Coco or perlite: which substrate to choose](https://tutaluy.com/en/guides/coco-or-perlite.html): Coco coir or perlite for strawberries and vegetables: water holding, nutrition, irrigation and reuse compared, and when to choose each.
+- [Calcium buffering of coco bags, step by step](https://tutaluy.com/en/guides/calcium-buffering.html): How to buffer coco grow bags with calcium before planting strawberries: calcium nitrate dose, water volume, pulses, rinsing and testing.
+
+## Products (English)
+
+- [Growing Gutters for Hanging Strawberries & Vegetables](https://tutaluy.com/en/gutters.html): Elevated, hanging growing gutters for strawberries and vegetables, with hangers, holders, connectors, stepped stands and drain units.
+- [Coco Coir & Perlite Grow Bags for Strawberries](https://tutaluy.com/en/media.html): Coco coir and perlite grow bags for strawberries and vegetables, calcium-buffered with a known EC, plus fertigation units, drip and drain measurement.
+- [Strawberry Plants from Our Propagation Nursery](https://tutaluy.com/en/seedlings.html): A strawberry propagation nursery: from tissue culture and mother plants to tray rooting and a plant ready for the growing gutter.
+- [Strawberry Variety Trials for Soilless Growing](https://tutaluy.com/en/breeding.html): Testing strawberry varieties under soilless conditions: yield, fruit size, Brix, shelf life and disease susceptibility.
+- [3D Views of a Hanging Strawberry Tunnel](https://tutaluy.com/en/simulations.html): 3D views of a strawberry tunnel, with growing gutters hanging from hangers or standing on supports.
+
+## Guides (עברית)
+
+- [תות תלוי: מה צריך כדי להקים דונם](https://tutaluy.com/guides/hanging-strawberry.html): מה צריך כדי להקים דונם תות תלוי במצע מנותק: מטרי תעלה, שתילים, מצע, השקיה וניקוז, עם מספרים ומקורות.
+- [כמה שתילי תות למטר ולדונם](https://tutaluy.com/guides/plants-per-dunam.html): כמה שתילי תות צריך למטר תעלה ולדונם, לפי המרחק בין התעלות. טבלה, נוסחה ודוגמה לחישוב.
+- [קוקוס או פרלייט: איזה מצע לבחור](https://tutaluy.com/guides/coco-or-perlite.html): קוקוס או פרלייט לתות ולירקות: השוואה של אגירת מים, הזנה, השקיה ושימוש חוזר, ומתי לבחור בכל אחד.
+- [הטענת סידן בשקי קוקוס, שלב אחר שלב](https://tutaluy.com/guides/calcium-buffering.html): איך מטעינים סידן בשקי קוקוס לפני שתילת תות: מינון חנקת סידן, כמות מים, פולסים, שטיפה ובדיקה, עם מחשבון.
+
+## Products (עברית)
+
+- [תעלות גידול לתות תלוי וירקות](https://tutaluy.com/gutters.html): תעלות גידול מוגבהות ותלויות לתות שדה ולירקות, עם תליות, מחזיקים, מחברים, מתלים מדורגים ויחידות ניקוז.
+- [שקי קוקוס ופרלייט לתות וירקות](https://tutaluy.com/media.html): שקי קוקוס ופרלייט לתות ולירקות, מאוזנים בסידן ועם EC ידוע, לצד ראשי דישון, טפטוף ומדידת נקז לגידול במצע מנותק.
+- [שתילי תות שדה ממשתלת ריבוי](https://tutaluy.com/seedlings.html): משתלת ריבוי לשתילי תות שדה: מתרבית רקמה, דרך צמחי אם והשרשה במגשים, ועד שתיל מוכן לתעלת הגידול.
+- [פיתוח ובחינת זני תות במצע מנותק](https://tutaluy.com/breeding.html): בחינת זני תות שדה בתנאי גידול במצע מנותק: יבול, גודל פרי, בריקס, עמידות בהובלה ורגישות למחלות.
+- [הדמיות תלת־ממד של מנהרת תות תלוי](https://tutaluy.com/simulations.html): הדמיות תלת־ממד של מנהרת תות שדה: מערכת תלייה עם תעלות גידול תלויות, או מערכת מונחת על מתקנים.
+
+## Tools
+
+- [Calcium buffering calculator (Hebrew)](https://tutaluy.com/calc/): solution volume, injection rate and pulse schedule for coco bags.
+- [NITUR](https://tutaluy.com/nitur/): greenhouse monitoring and irrigation advice. It recommends; the grower approves changes.
