@@ -33,7 +33,7 @@ function start() {
 
   /* layer: how high it rises (m), and the point its label's line runs to */
   const LAYERS = {
-    gutter: { up: 0, at: [-.5, -.04, .07] }, bag: { up: .3, at: [-.46, 0, .066] }, drip: { up: .53, at: [-.535, .071, 0] },
+    gutter: { up: 0, at: [-.5, -.005, .082] }, bag: { up: .3, at: [-.46, 0, .063] }, drip: { up: .53, at: [-.535, .071, 0] },
     plants: { up: .74, at: [-.48, .15, -.04] }, fruit: { up: 1.28, at: [-.41, -.01, .11] }
   };
   const names = Object.keys(LAYERS), smooth = x => x * x * (3 - 2 * x), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
@@ -64,7 +64,7 @@ function start() {
       el.style.opacity = open; el.style.pointerEvents = open > .5 ? 'auto' : 'none';
       if (x - r > 8) path += `M${r + 3} ${y}H${x - 3}`;
     });
-    lines.firstChild.setAttribute('d', path); lines.style.opacity = open * .55;
+    lines.firstChild.setAttribute('d', path); lines.style.opacity = open * .55 * clamp(1.6 - 4 * Math.abs(ty), 0, 1);  /* turned by hand, the lines would cross the model */
   }
   const ask = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; draw(); }); };
   function scrolled() {
