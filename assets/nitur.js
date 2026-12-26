@@ -19,15 +19,21 @@
     'ask':'Ask the agent\u2026',
     'field-h':'One look,<br>and you know.','field-l':'This is one irrigation in a greenhouse, from the valve opening to the drain. Tap a point for details.',
     'field-n':'A simulation with sample data: a whole irrigation in half a minute. We install only the sensors your crop needs.',
+    's-filter-t':'Filter','s-filter-q':'Is the filter clean?','s-filter-p':'The flow of every irrigation is compared with the normal flow of that valve. When a filter starts to clog you see the drop and get an alert, before the plant feels it.','s-filter-u':'of the normal flow','s-filter-c':'orange line: the alert threshold, 80%',
+    'cv-h':'Water, fertiliser, filters and climate.<br>In one place.','cv-n':'The numbers are an example. Equipment is switched through a NITUR controller.',
+    'cv1h':'Water monitoring','cv1p':'Sensors and control work together: the sensor sees when the substrate dries, the controller opens the water, and the water and drain meters check that the right amount arrived.','cv1a':'substrate moisture','cv1b':'Opens','cv1c':'Greenhouse 1 valve','cv1d':'drainage, on target',
+    'cv2h':'Fertiliser in the tanks','cv2p':'How much is left in each tank, how many days it will last and what is in it. A tank that is running out is marked in time, before the plant goes without.','cv2a':'Compound <bdi style="white-space:nowrap">17-10-27</bdi>','cv2b':'620 L left, about 9 days','cv2c':'Calcium nitrate','cv2d':'340 L left, about 5 days',
+    'cv3h':'Filter control','cv3p':'A clogged filter lowers the flow. The system compares every irrigation with what is normal for that valve and alerts you to a drop. The filter itself can run by the clock or by a sensor.','cv3a':'Valve 1','cv3b':'Valve 2','cv3c':'Valve 4','cv3d':'Flow below normal, worth checking the filter',
+    'cv4h':'Around the plant','cv4p':'Circulation fans, exhaust fans, thermal screen and curtain height: all by the clock or by a sensor, and you can start and stop them from your phone.','cv4a':'Circulation fans','cv4b':'Running','cv4c':'Exhaust fans','cv4d':'Running, above 30°','cv4e':'Thermal screen','cv4f':'Closes at 17:30','cv4g':'Curtain','cv4h2':'Raised',
     's-water-t':'Water','s-water-q':'How much water really arrived?','s-water-p':'The water meter counts every litre and compares it with the plan. When the flow is lower than usual you get a warning of a blockage or low pressure, with the name of the valve.','s-water-u':'m³ today','s-water-c':'of 9.6 m³ planned',
-    's-fert-t':'Fertiliser','s-fert-q':'Is the fertiliser going in properly?','s-fert-p':'See how much each pump injected, the EC and pH that reached the dripper, and how much is left in each tank. A single pump that did not inject gets its own alert.','s-fert-u':'EC at the dripper','s-fert-c':'pH 6.1 · bars: fertiliser per day, last week',
+    's-fert-t':'Fertiliser','s-fert-q':'Is the fertiliser going in properly?','s-fert-p':'See how much each pump injected, the EC and pH that reached the dripper, and how much is left in each tank and what it holds. A single pump that did not inject gets its own alert.','s-fert-u':'EC at the dripper','s-fert-c':'pH 6.1 · bars: fertiliser per day, last week',
     's-valve-t':'Valves','s-valve-q':'What is irrigating now?','s-valve-p':'Which valve is open, how long it has left and what comes next. With a NITUR controller you can also skip, pause or stop from your phone.','s-valve-u':'min left','s-valve-c':'Greenhouse 1 is open · Greenhouse 2 is next',
     's-sub-t':'Substrate','s-sub-q':'Is the plant thirsty?','s-sub-p':'A sensor in the substrate or soil shows moisture through the day, with every irrigation marked on the graph. You see whether you were early or late, and how fast the substrate dries.','s-sub-u':'substrate moisture','s-sub-c':'average of 2 sensors',
     's-drain-t':'Drainage','s-drain-q':'How much ran out?','s-drain-p':'The drain meter gives a drainage percentage after every irrigation. Drain EC shows whether salts are building up in the substrate or the plant took up the fertiliser.','s-drain-u':'drainage','s-drain-c':'on target, 20% to 30%',
-    's-climate-t':'Climate','s-climate-q':'How much will the plant drink today?','s-climate-p':'Sensors inside the greenhouse and a nearby weather station measure heat, humidity and radiation. On a hot day you see that another irrigation is needed; on a cloudy one, that you can skip it.','s-climate-u':'in the greenhouse','s-climate-c':'temperature now',
-    'talk-who':'AI agent','c-water':'Flow, m³/h','c-fert':'Fertiliser, L/h','c-valve':'Valve','c-sub':'Moisture','c-drain':'Drainage','c-climate':'Heat',
+    's-climate-t':'Climate','s-climate-q':'What is happening around the plant?','s-climate-p':'Sensors inside the greenhouse and a nearby weather station measure heat, humidity and radiation. They drive the fans, thermal screen and curtain, and tell you whether to add an irrigation or skip one.','s-climate-u':'in the greenhouse','s-climate-c':'temperature now',
+    'talk-who':'AI agent','c-filter':'Filter','c-filter-v':'OK','c-water':'Flow, m³/h','c-fert':'Fertiliser, L/h','c-valve':'Valve','c-sub':'Moisture','c-drain':'Drainage','c-climate':'Heat',
     'con-h':'Run it<br>from your phone.','con-l':'Two NITUR controllers, by the size of the farm. The system also supports other irrigation controllers.',
-    'col-b2':'for a small site','col-c2':'for controlled fertigation','yes':'Yes',    'r1':'Water, irrigations and alerts on your phone','r2':'Change programs and start from your phone','r3':'Irrigation that starts by a sensor','r4':'Keeps irrigating without internet','r5':'Fans, lights and curtains',
+    'col-b2':'for a small site','col-c2':'for controlled fertigation','yes':'Yes',    'r1':'Water, irrigations and alerts on your phone','r2':'Change programs and start from your phone','r3':'Irrigation that starts by a sensor','r4':'Keeps irrigating without internet','r5':'Fans, thermal screen, curtain and filter',
     'r6':'EC and pH','r6b':'Monitoring and alerts','r6c':'Automatic control, including acid','r7':'Size','r7b':'Up to 12 valves and 2 fertiliser pumps','r7c':'Expandable',
     'al-h':'Rings only<br>when it matters.','al-l':'A fault that puts the plant at risk reaches you at once, day or night. Everything else waits for one summary, at the hour you chose.','al-l2':'Every alert says where, when and what to check first.',
     'al-now':'At once','al-dig':'In the daily summary',
@@ -108,12 +114,12 @@
 
   /* the water line: a tab per point; on a phone the drawing moves to the point */
   var scene=document.querySelector('.scene'),svg=document.getElementById('scene'),tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
-  var CX={water:1096,fert:920,valve:686,sub:330,drain:270,climate:300},narrow=matchMedia('(max-width: 760px)'),vx=null,raf=0,cur='sub';
+  var VW=1360,CX={filter:1267,water:1096,fert:920,valve:686,sub:330,drain:270,climate:300},narrow=matchMedia('(max-width: 760px)'),vx=null,raf=0,cur='sub';
   document.documentElement.classList.add('js');scene.classList.add('on');
   function view(jump){
     cancelAnimationFrame(raf);
-    if(!narrow.matches){svg.setAttribute('viewBox','0 0 1200 440');vx=null;return;}
-    var w=Math.min(1200,440*svg.clientWidth/(svg.clientHeight||300)),to=Math.max(0,Math.min(1200-w,CX[cur]-w/2));
+    if(!narrow.matches){svg.setAttribute('viewBox','0 0 '+VW+' 440');vx=null;return;}
+    var w=Math.min(VW,440*svg.clientWidth/(svg.clientHeight||300)),to=Math.max(0,Math.min(VW-w,CX[cur]-w/2));
     function put(){svg.setAttribute('viewBox',vx+' 0 '+w+' 440');}
     if(jump||reduce||vx==null){vx=to;put();return;}
     (function step(){vx+=(to-vx)*.16;if(Math.abs(to-vx)<1)vx=to;else raf=requestAnimationFrame(step);put();})();
@@ -154,6 +160,8 @@
     cap('valve',on?(E?'Greenhouse 1 is open · Greenhouse 2 is next':'חממה 1 פתוחה · אחריה חממה 2'):(E?'All valves are shut':'כל המגופים סגורים'));
     cap('drain',drain>=20?(E?'on target, 20% to 30%':'בתוך היעד, 20% עד 30%'):(E?'being measured · target 20% to 30%':'נמדד עכשיו · יעד 20% עד 30%'));
     var bar=document.getElementById('drainbar');bar.setAttribute('width',drain*6);bar.setAttribute('x',300-drain*6);
+    var open=.45+.4*ease(30.7,31.3,heat);document.getElementById('shade').setAttribute('transform','translate('+(486*(1-open)).toFixed(1)+' 0) scale('+open.toFixed(3)+' 1)');
+    var up=150-90*ease(30.7,31.3,heat);document.getElementById('roll').setAttribute('height',up.toFixed(1));document.getElementById('rollbar').setAttribute('y',(196+up).toFixed(1));
     scene.classList.toggle('rest',!on);scene.classList.toggle('dry',!(t>OPEN+9&&t<SHUT+3));scene.classList.toggle('still',paused);
     stateEl.classList.toggle('on',on);
     stateEl.children[1].textContent=on?(E?'Irrigating now':'משקה עכשיו'):(E?'At rest':'במנוחה');

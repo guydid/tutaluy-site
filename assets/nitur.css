@@ -2,7 +2,7 @@
 
 /* NITUR — tutaluy's design language turned to daylight: light greenhouse-morning ground, Karantina/Rubik, pill controls,
    square panels. The dark studio panel from tutaluy becomes the screen the grower looks at.
-   Layout: hero with the running screen → four promises → the water line, tap a point (#field) → which controller (#control) →
+   Layout: hero with the running screen → four promises → the water line, tap a point (#field) → the four things it looks after (#cover) → which controller (#control) →
    what rings and what waits (#alerts) → the agent → how to start → contact. Water blue and fertiliser purple are the app's own. */
 :root{
   --bg:#F4F5F1; --bg-2:#E8EBE4; --panel:#1B1E1C; --panel-ink:#EDEEEA; --panel-ink-2:#A3A8A2;
@@ -131,7 +131,7 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
 
 /* the water line: the farm from the meter to the drain, one point at a time */
 .field{background:var(--bg-2);overflow:clip;padding-bottom:clamp(48px,7vw,88px)}
-.scene{max-width:1040px;margin:8px auto 0}
+.scene{max-width:1180px;margin:8px auto 0}
 .scene svg{width:100%;height:auto;overflow:visible}
 [dir=ltr] .scene svg{transform:scaleX(-1)}
 .st{cursor:pointer}
@@ -146,7 +146,7 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
 .scene.rest .pipe{stroke:#A9B7C4}
 .scene.rest .flow,.scene.rest .plants+.drip{opacity:0}
 .scene.dry [data-s=drain] .drip{opacity:0}
-.scene.rest .needle,.scene.still .needle,.scene.still .flow,.scene.still .drip{animation-play-state:paused}
+.scene.rest .needle,.scene.still .needle,.scene.still .fan,.scene.still .flow,.scene.still .drip{animation-play-state:paused}
 .scene.rest [data-s=valve] rect[fill="#3E8F5A"]{fill:#A9B0A9}
 .live{display:flex;align-items:center;gap:12px 20px;margin-top:22px;min-height:44px}
 .state{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;font-size:1.1rem}
@@ -160,6 +160,7 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
 .drip{animation:drip 1s linear infinite}
 @keyframes drip{to{stroke-dashoffset:-12}}
 .needle{transform-origin:80px 56px;animation:spin 6s linear infinite}
+.fan{animation:spin 1.6s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .talk{display:grid;grid-template-columns:auto auto minmax(0,1fr);align-items:center;gap:10px 16px;margin-top:20px;padding:14px clamp(14px,2vw,22px);background:var(--panel);color:var(--panel-ink)}
 .talk[hidden]{display:none}
@@ -167,7 +168,7 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
 .talk .msg{max-width:none;margin:0;justify-self:start}
 @media(max-width:760px){.talk{grid-template-columns:minmax(0,1fr);min-height:178px;align-content:start;margin-top:0;margin-inline:calc(-1*clamp(20px,4vw,48px));padding-inline:clamp(20px,4vw,48px)}}
 .tabs{display:none}
-.js .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:20px;border-bottom:1px solid var(--line)}
+.js .tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:20px;border-bottom:1px solid var(--line)}
 .tabs button{font:inherit;font-weight:500;color:var(--ink-2);background:none;border:0;border-bottom:3px solid transparent;min-height:52px;padding:0 .6em;cursor:pointer;white-space:nowrap;transition:color .2s ease,border-color .2s ease}
 .tabs button[aria-selected=true]{color:var(--ink);border-color:var(--coral)}
 .tabs button:focus-visible{outline-offset:-3px}
@@ -192,6 +193,38 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
   .tabs button{flex:1 0 auto;padding:0 .75em}
   .read{grid-template-columns:minmax(0,1fr)}
 }
+
+/* the four things it looks after, each with a piece of its own screen */
+.cover{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
+.cover article{background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:clamp(20px,2.6vw,34px);display:grid;grid-template-rows:1fr auto;gap:26px;min-width:0}
+.cover h3{font-family:var(--display);font-size:clamp(2.2rem,3.4vw,2.9rem);line-height:.95}
+.cover article>div p{color:var(--ink-2);margin-top:12px;max-width:52ch}
+.cover ul,.cover ol{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);min-height:142px;align-content:center}
+.cover b{font-weight:600;font-variant-numeric:tabular-nums}
+.cover small,.chain span{font-size:.92rem;color:var(--ink-2);line-height:1.4}
+.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chain li{display:grid;gap:4px;border-top:4px solid var(--water);padding-top:12px;align-content:start}
+.chain li:first-child{border-color:#8B5E3C}.chain li:last-child{border-color:var(--leaf)}
+.chain b{font-size:1.6rem;line-height:1.1}
+.tanks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tanks li{display:flex;gap:14px;align-items:center;min-width:0}
+.tanks i{flex:0 0 42px;height:88px;border:2px solid #A9B0A9;border-radius:9px;background:linear-gradient(to top,var(--c) var(--p),#fff var(--p))}
+.tanks p{display:grid;min-width:0;line-height:1.35}
+.tanks b{font-size:1.6rem;line-height:1.1}
+.flows{display:grid;gap:10px}
+.flows li{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3em;gap:2px 12px;align-items:center}
+.flows i{height:10px;background:linear-gradient(to left,var(--leaf) var(--p),var(--bg-2) var(--p))}
+[dir=ltr] .flows i{background:linear-gradient(to right,var(--leaf) var(--p),var(--bg-2) var(--p))}
+.flows .low i{--leaf:var(--warn)}
+.flows b{text-align:end}
+.flows small{grid-column:2/-1}
+.env{display:grid}
+.env li{display:flex;justify-content:space-between;gap:12px;padding-block:7px}
+.env b{display:flex;align-items:center;gap:8px;font-weight:500}
+.env b::before{content:"";width:9px;height:9px;border-radius:50%;background:#A9B0A9}
+.env b.on::before{background:var(--logo)}
+@media(max-width:900px){.cover{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.tanks{grid-template-columns:minmax(0,1fr)}}
 
 /* which controller: three columns, one honest answer per row */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
