@@ -1,14 +1,14 @@
 (function(){
   var EN={
-    'nav-field':'What you see','nav-control':'Controllers','nav-alerts':'Alerts','login':'Sign in','nav-back':'\u2190 tutaluy','f-priv':'Privacy','f-acc':'Accessibility','nav-ai':'Assistant','nav-how':'Getting started','nav-contact':'Contact',
-    'h1':'Talk<br>to the plant.','sub':'NITUR measures water, fertiliser, substrate and drainage, runs the irrigation, and tells you when something is wrong. All from your phone.',
+    'nav-field':'What you see','nav-control':'Controllers','nav-alerts':'Alerts','login':'Sign in','nav-back':'\u2190 tutaluy','f-priv':'Privacy','f-acc':'Accessibility','nav-ai':'AI assistant','nav-how':'Getting started','nav-contact':'Contact',
+    'h1':'AI in<br>the field.','sub':'Talk to the plant: NITUR’s AI reads the sensors in your plot, tells you when and how much to irrigate and feed, and explains why.',
     'cta':'Talk to us','cta2':'See what it shows',
     'why-h':'Irrigate by the plant,<br>not by the clock.','why-l':'When you can see what is happening in the substrate, every drop lands exactly where it should.',
     'pr1':'Save<br><em>water.</em>','pr1p':'Irrigate when the substrate dries out; stop when drainage reaches the target.',
     'pr2':'Save<br><em>fertiliser.</em>','pr2p':'Drain EC shows what the plant actually takes up. What is not absorbed is not added.',
     'pr3':'More<br><em>yield.</em>','pr3p':'A plant without stress does not drop fruit. A stable substrate means a stable harvest.',
-    'pr4':'Simple<br><em>to use.</em>','pr4p':'One screen on your phone, and a conversation with NITUR, your digital agent.',
-    'ai-h':'A personal assistant<br>that knows your plants.','ai-l':'An assistant that knows your plots, varieties, irrigation and fertigation regimes. Consult it just as you would an agronomist who has been with you for many seasons.',
+    'pr4':'Simple<br><em>to use.</em>','pr4p':'One screen on your phone, large numbers and clear colours. Or just ask the assistant.',
+    'ai-h':'An AI assistant<br>that knows your plants.','ai-l':'An assistant that knows your plots, varieties, irrigation and fertigation regimes. Consult it just as you would an agronomist who has been with you for many seasons.',
     'a1t':'Learns','a1h':'How you grow','a1p':'Irrigation, fertigation, varieties and planting dates. The lessons you confirm at the end of a season come back when you plant that variety again.',
     'a2t':'Listens','a2h':'To the plant’s needs','a2p':'The sensors report what is happening in the substrate; the assistant weighs it against the weather and the growth stage.',
     'a3t':'Integrates','a3h':'Into a single insight','a3p':'A recommendation for water and fertiliser, with the reason. You decide; it remembers.',
@@ -17,18 +17,18 @@
     'm4':'A short daily review.',
     'm5':'Today went smoothly. Two items for your attention:<br><b>Plot 5:</b> in the morning only 300 L were delivered over 60 minutes (a low flow of 0.3 m³/h), and an error was logged at the end of the irrigation. Check whether the filter or the drippers are blocked.<br><b>Plot 4:</b> moisture is high and steady (85–86%), but the measured bag produced almost no drainage after the morning irrigation (only 0.12 L). The row still seems to be rewetting after the dry spell; I’ll check again tomorrow morning.<br><b>All other plots:</b> fine.',
     'ask':'Ask the assistant\u2026',
-    'field-h':'From the tap to the drain,<br>you see it all.','field-l':'Tap a point on the irrigation line to see what the system tells you about it.',
-    'field-n':'The numbers are sample data. We install only the sensors your crop needs.',
+    'field-h':'One look,<br>and you know.','field-l':'This is one irrigation in a greenhouse, from the valve opening to the drain. Tap a point for details.',
+    'field-n':'A simulation with sample data: a whole irrigation in half a minute. We install only the sensors your crop needs.',
     's-water-t':'Water','s-water-q':'How much water really arrived?','s-water-p':'The water meter counts every litre and compares it with the plan. When the flow is lower than usual you get a warning of a blockage or low pressure, with the name of the valve.','s-water-u':'m³ today','s-water-c':'of 9.6 m³ planned',
     's-fert-t':'Fertiliser','s-fert-q':'Is the fertiliser going in properly?','s-fert-p':'See how much each pump injected, the EC and pH that reached the dripper, and how much is left in each tank. A single pump that did not inject gets its own alert.','s-fert-u':'EC at the dripper','s-fert-c':'pH 6.1 · bars: fertiliser per day, last week',
     's-valve-t':'Valves','s-valve-q':'What is irrigating now?','s-valve-p':'Which valve is open, how long it has left and what comes next. With a NITUR controller you can also skip, pause or stop from your phone.','s-valve-u':'min left','s-valve-c':'Greenhouse 1 is open · Greenhouse 2 is next',
     's-sub-t':'Substrate','s-sub-q':'Is the plant thirsty?','s-sub-p':'A sensor in the substrate or soil shows moisture through the day, with every irrigation marked on the graph. You see whether you were early or late, and how fast the substrate dries.','s-sub-u':'substrate moisture','s-sub-c':'average of 2 sensors',
     's-drain-t':'Drainage','s-drain-q':'How much ran out?','s-drain-p':'The drain meter gives a drainage percentage after every irrigation. Drain EC shows whether salts are building up in the substrate or the plant took up the fertiliser.','s-drain-u':'drainage','s-drain-c':'on target, 20% to 30%',
     's-climate-t':'Climate','s-climate-q':'How much will the plant drink today?','s-climate-p':'Sensors inside the greenhouse and a nearby weather station measure heat, humidity and radiation. On a hot day you see that another irrigation is needed; on a cloudy one, that you can skip it.','s-climate-u':'in the greenhouse','s-climate-c':'temperature now',
-    'con-h':'With your controller,<br>or with one of ours.','con-l':'Have a Galcon GSI controller? NITUR connects to it and reads from it. Want to run irrigation from your phone too? There are two NITUR controllers.',
-    'col-a':'Your controller','col-a2':'Galcon GSI','col-b2':'for a small site','col-c2':'for controlled fertigation','yes':'Yes','no':'No',
-    'r1':'Water, irrigations and alerts on your phone','r2':'Change programs and start from your phone','r2a':'On the controller itself','r3':'Irrigation that starts by a sensor','r4':'Keeps irrigating without internet','r4a':'Depends on your controller','r5':'Fans, lights and curtains',
-    'r6':'EC and pH','r6a':'Monitoring','r6b':'Monitoring and alerts','r6c':'Automatic control, including acid','r7':'Size','r7a':'As it is today','r7b':'Up to 12 valves and 2 fertiliser pumps','r7c':'Expandable',
+    'talk-who':'AI assistant','c-water':'Flow, m³/h','c-fert':'Fertiliser, L/h','c-valve':'Valve','c-sub':'Moisture','c-drain':'Drainage','c-climate':'Heat',
+    'con-h':'Run it<br>from your phone.','con-l':'Two NITUR controllers, by the size of the farm. The system also supports other irrigation controllers.',
+    'col-b2':'for a small site','col-c2':'for controlled fertigation','yes':'Yes',    'r1':'Water, irrigations and alerts on your phone','r2':'Change programs and start from your phone','r3':'Irrigation that starts by a sensor','r4':'Keeps irrigating without internet','r5':'Fans, lights and curtains',
+    'r6':'EC and pH','r6b':'Monitoring and alerts','r6c':'Automatic control, including acid','r7':'Size','r7b':'Up to 12 valves and 2 fertiliser pumps','r7c':'Expandable',
     'al-h':'Rings only<br>when it matters.','al-l':'A fault that puts the plant at risk reaches you at once, day or night. Everything else waits for one summary, at the hour you chose.','al-l2':'Every alert says where, when and what to check first.',
     'al-now':'At once','al-dig':'In the daily summary',
     'al1h':'No flow during irrigation · Greenhouse 2','al1p':'The valve has been open 12 min, since 06:00, with no water. Check the valve, the pump and the water meter.',
@@ -135,5 +135,39 @@
   });
   svg.addEventListener('click',function(e){var g=e.target.closest('.st');if(g)pick(g.getAttribute('data-s'));});
   pick('water');
+
+  /* the live drawing: one irrigation, open to drain, in 30 s of sample data */
+  var LEN=30,OPEN=4,SHUT=22,MIN=5,sim=reduce?18:3,last=0,seen=false,paused=reduce,stateEl=document.getElementById('state'),pauseBtn=document.getElementById('pause'),talk=document.getElementById('talk');talk.hidden=false;
+  function ease(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}
+  function put(k,v){var e=svg.querySelector('[data-c='+k+'] .v');if(e.textContent!==v)e.textContent=v;}
+  function big(k,v){var e=document.querySelector('#p-'+k+' .val b');if(e.textContent!==v)e.textContent=v;}
+  function cap(k,v){var e=document.querySelector('#p-'+k+' .val small');if(e.textContent!==v)e.textContent=v;}
+  function clock(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function paint(){
+    var t=sim,E=lang==='en',on=t>=OPEN&&t<SHUT,left=(SHUT-t)/(SHUT-OPEN)*MIN*60,w=Math.sin(t*2.1)*.1;
+    var flow=on?Math.max(0,11.6*ease(OPEN,OPEN+2,t)+w):0,fert=on?38*ease(OPEN+2,OPEN+4,t)*(1-ease(SHUT-3,SHUT-1,t)):0;
+    var wet=t<OPEN?69.6-t*.15:t<SHUT+1?69+7.4*ease(OPEN+1,SHUT+1,t):76.4-6.8*ease(SHUT+1,LEN,t);
+    var drain=t<OPEN?24:24*ease(OPEN+9,SHUT+3,t),heat=31+.4*Math.sin(t/LEN*6.283);
+    put('water',flow.toFixed(1));put('fert',String(Math.round(fert)));put('valve',on?clock(left):E?'shut':'סגור');
+    put('sub',wet.toFixed(1)+'%');put('drain',Math.round(drain)+'%');put('climate',heat.toFixed(1)+'°');
+    big('sub',wet.toFixed(1)+'%');big('drain',Math.round(drain)+'%');big('climate',heat.toFixed(1)+'°');big('valve',String(on?Math.ceil(left/60):0));
+    cap('valve',on?(E?'Greenhouse 1 is open · Greenhouse 2 is next':'חממה 1 פתוחה · אחריה חממה 2'):(E?'All valves are shut':'כל המגופים סגורים'));
+    cap('drain',drain>=20?(E?'on target, 20% to 30%':'בתוך היעד, 20% עד 30%'):(E?'being measured · target 20% to 30%':'נמדד עכשיו · יעד 20% עד 30%'));
+    var bar=document.getElementById('drainbar');bar.setAttribute('width',drain*6);bar.setAttribute('x',300-drain*6);
+    scene.classList.toggle('rest',!on);scene.classList.toggle('dry',!(t>OPEN+9&&t<SHUT+3));scene.classList.toggle('still',paused);
+    stateEl.classList.toggle('on',on);
+    stateEl.children[1].textContent=on?(E?'Irrigating now':'משקה עכשיו'):(E?'At rest':'במנוחה');
+    stateEl.children[2].textContent=on?(E?'Greenhouse 1, '+clock(left)+' min left':'חממה 1, נותרו '+clock(left)+' דק׳'):t>=SHUT?(E?'The irrigation is done, the drain is checked':'ההשקיה הסתיימה, בודקים את הנקז'):(E?'The next irrigation is about to start':'ההשקיה הבאה עומדת להתחיל');
+    var q=t<OPEN?0:t<OPEN+4?1:t<SHUT?2:3,Q=(E?[['Is it time to irrigate?','Yes. Moisture is down to 69% and the greenhouse is at 31°.'],['Is everything all right?','Greenhouse 1 has opened. The flow is climbing to 11.6 m³/h, as usual.'],['Is the fertiliser going in?','Yes. The water flow is normal too, and moisture is rising.'],['How did the irrigation go?','Well. Drainage is on target, so nothing needs changing next time.']]
+      :[['הגיע הזמן להשקות?','כן. הרטיבות ירדה ל-69% ובחממה 31°.'],['הכול תקין?','חממה 1 נפתחה. הספיקה עולה ל-11.6 מ״ק לשעה, כרגיל.'],['הדשן נכנס?','כן. גם ספיקת המים תקינה, והרטיבות עולה.'],['איך הייתה ההשקיה?','טובה. הנקז בתוך היעד, אז אין מה לשנות בפעם הבאה.']])[q];
+    if(talk.children[1].textContent!==Q[0]){talk.children[1].textContent=Q[0];talk.children[2].textContent=Q[1];}
+    pauseBtn.textContent=paused?(E?'Play':'הפעלה'):(E?'Pause':'עצירה');
+  }
+  function tick(now){if(!seen||paused){last=0;return;}if(last)sim=(sim+Math.min(.25,(now-last)/1000))%LEN;last=now;paint();setTimeout(function(){requestAnimationFrame(tick);},90);}
+  function go(){if(seen&&!paused&&!last)requestAnimationFrame(tick);}
+  pauseBtn.hidden=false;pauseBtn.addEventListener('click',function(){paused=!paused;paint();go();});
+  btn.addEventListener('click',paint);
+  new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;go();}).observe(document.getElementById('field'));
+  paint();
   var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawSky();view(true);},120);});
 })();
