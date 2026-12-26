@@ -2,8 +2,8 @@
 
 /* NITUR — tutaluy's design language turned to daylight: light greenhouse-morning ground, Karantina/Rubik, pill controls,
    square panels. The dark studio panel from tutaluy becomes the screen the grower looks at.
-   Layout: hero with the running screen → four promises → the water line, tap a point (#field) → the four things it looks after (#cover) → which controller (#control) →
-   what rings and what waits (#alerts) → the agent → how to start → contact. Water blue and fertiliser purple are the app's own. */
+   Layout: hero with the running screen → four promises → the water line, tap a point (#field) → what is measured (#sensors) → the agent (#ai) → what is switched (#control) →
+   what rings and what waits (#alerts) → how to start → contact. Water blue and fertiliser purple are the app's own. */
 :root{
   --bg:#F4F5F1; --bg-2:#E8EBE4; --panel:#1B1E1C; --panel-ink:#EDEEEA; --panel-ink-2:#A3A8A2;
   --ink:#1B1E1C; --ink-2:#5E645F; --line:rgba(27,30,28,.14);
@@ -194,58 +194,31 @@ header nav a{display:inline-flex;align-items:center;min-height:44px}
   .read{grid-template-columns:minmax(0,1fr)}
 }
 
-/* the four things it looks after, each with a piece of its own screen */
-.cover{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:36px}
-.cover article{background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:clamp(20px,2.6vw,34px);display:grid;grid-template-rows:1fr auto;gap:26px;min-width:0}
-.cover h3{font-family:var(--display);font-size:clamp(2.2rem,3.4vw,2.9rem);line-height:.95}
-.cover article>div p{color:var(--ink-2);margin-top:12px;max-width:52ch}
-.cover ul,.cover ol{list-style:none;margin:0;padding:18px 0 0;border-top:1px solid var(--line);min-height:142px;align-content:center}
-.cover b{font-weight:600;font-variant-numeric:tabular-nums}
-.cover small,.chain span{font-size:.92rem;color:var(--ink-2);line-height:1.4}
-.chain{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.chain li{display:grid;gap:4px;border-top:4px solid var(--water);padding-top:12px;align-content:start}
-.chain li:first-child{border-color:#8B5E3C}.chain li:last-child{border-color:var(--leaf)}
-.chain b{font-size:1.6rem;line-height:1.1}
-.tanks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.tanks li{display:flex;gap:14px;align-items:center;min-width:0}
-.tanks i{flex:0 0 42px;height:88px;border:2px solid #A9B0A9;border-radius:9px;background:linear-gradient(to top,var(--c) var(--p),#fff var(--p))}
-.tanks p{display:grid;min-width:0;line-height:1.35}
-.tanks b{font-size:1.6rem;line-height:1.1}
-.flows{display:grid;gap:10px}
-.flows li{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3em;gap:2px 12px;align-items:center}
-.flows i{height:10px;background:linear-gradient(to left,var(--leaf) var(--p),var(--bg-2) var(--p))}
-[dir=ltr] .flows i{background:linear-gradient(to right,var(--leaf) var(--p),var(--bg-2) var(--p))}
-.flows .low i{--leaf:var(--warn)}
-.flows b{text-align:end}
-.flows small{grid-column:2/-1}
-.env{display:grid}
-.env li{display:flex;justify-content:space-between;gap:12px;padding-block:7px}
-.env b{display:flex;align-items:center;gap:8px;font-weight:500}
-.env b::before{content:"";width:9px;height:9px;border-radius:50%;background:#A9B0A9}
-.env b.on::before{background:var(--logo)}
-@media(max-width:900px){.cover{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){.tanks{grid-template-columns:minmax(0,1fr)}}
+/* sensors: what is measured, one number each */
+h2 em{font-style:normal;color:var(--coral)}
+.sens{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.sens li{background:#fff;padding:clamp(16px,2.4vw,30px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 12px;align-items:center;min-width:0}
+.ic{width:30px;height:30px;fill:none;stroke:var(--coral);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sens h3{font-size:1.1rem;font-weight:500;line-height:1.25}
+.sens b,.sens span{grid-column:1/-1;justify-self:start}
+.sens b{font-size:clamp(1.55rem,3.4vw,2.7rem);line-height:1.1;font-weight:600;letter-spacing:-.02em;white-space:nowrap;margin-top:8px}
+.sens span{color:var(--ink-2);font-size:.98rem;line-height:1.4}
+@media(max-width:760px){.sens{grid-template-columns:repeat(2,minmax(0,1fr))}.sens h3{font-size:1rem}.sens li{align-content:start}}
 
-/* which controller: three columns, one honest answer per row */
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-.cmp{width:100%;border-collapse:collapse;margin-top:36px;table-layout:fixed}
-.cmp th,.cmp td{text-align:start;vertical-align:top;padding:16px clamp(10px,1.6vw,22px);border-bottom:1px solid var(--line);font-weight:400}
-.cmp tbody th{font-weight:500;padding-inline-start:0}
-.cmp thead b{display:block;font-family:var(--display);font-size:clamp(2rem,3vw,2.6rem);line-height:1}
-.cmp thead span{color:var(--ink-2);font-size:.95rem}
-.cmp td:last-child,.cmp th[scope=col]:last-child{background:#fff}
-.cmp td{color:var(--ink-2)}
-.cmp .cn{display:none}
-.yes{width:22px;height:22px;fill:none;stroke:var(--coral);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:760px){
-  .cmp,.cmp tbody{display:block}
-  .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .cmp tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);padding-block:14px}
-  .cmp tbody th{grid-column:1/-1;border:0;padding:0 0 8px;font-weight:600}
-  .cmp td{border:0;padding:8px;font-size:.92rem;line-height:1.4}
-  .cmp td:nth-of-type(1){padding-inline-start:0}
-  .cmp .cn{display:block;font-size:.82rem;color:var(--ink);font-weight:500;margin-bottom:4px}
-}
+/* controllers: what is switched, as the controller lists it */
+.tint{background:var(--bg-2)}
+.runs{list-style:none;margin:0;gap:0;padding-block:12px}
+.runs li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:13px;border-top:1px solid rgba(237,238,234,.14);font-size:1.12rem}
+.runs li:first-child{border-top:0}
+.runs span{display:flex;align-items:center;gap:12px;font-weight:500}
+.runs span::before{content:"";width:11px;height:11px;border-radius:50%;background:#6A706B}
+.runs .on span::before{background:var(--logo)}
+.runs b{font-weight:400;font-size:1rem;color:var(--panel-ink-2)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.duo div{background:#fff;box-shadow:inset 0 0 0 1px var(--line);padding:18px;display:grid;gap:4px;align-content:start}
+.duo h3{font-family:var(--display);font-size:2.3rem;line-height:1;justify-self:start}
+.duo b{font-weight:500;margin-bottom:6px}
+.duo span{color:var(--ink-2);font-size:.98rem;line-height:1.45}
 
 /* alerts: what rings now, what waits */
 .alerts{background:var(--bg-2)}
