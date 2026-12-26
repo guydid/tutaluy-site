@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>NITUR | תקשורת עם הצמח</title>
-<meta name="description" content="NITUR: ניטור ובקרה חכמים לגידול במצע מנותק ובקרקע. עוזר AI שלומד את החממה שלכם, חוסך מים ודשן ומגדיל יבול.">
+<title>NITUR | AI שבשטח</title>
+<meta name="description" content="NITUR: AI שבשטח. סוכן שמכיר את החלקות שלכם, מודד מים, דשן, מצע ונקז, ואומר מה לעשות. לחממה ולשטח פתוח, מהטלפון.">
 <meta name="theme-color" content="#F4F5F1">
-<meta property="og:title" content="NITUR | תקשורת עם הצמח">
-<meta property="og:description" content="עוזר AI שלומד את החממה שלכם, חוסך מים ודשן ומגדיל יבול.">
+<meta property="og:title" content="NITUR | AI שבשטח">
+<meta property="og:description" content="NITUR: AI שבשטח. סוכן שמכיר את החלקות שלכם, מודד מים, דשן, מצע ונקז, ואומר מה לעשות. לחממה ולשטח פתוח, מהטלפון.">
 <meta property="og:image" content="https://tutaluy.com/assets/img/nitur-logo.webp">
 <link rel="canonical" href="https://nitur-ai.com/">
 <link rel="stylesheet" href="../assets/nitur.css">
@@ -17,10 +17,10 @@
 <header><div class="wrap bar">
   <a class="brand" href="#top" aria-label="NITUR, לראש העמוד"><img src="../assets/img/nitur-logo.webp" alt="nitur" width="1200" height="450"></a>
   <nav aria-label="ראשי">
-    <a href="#why" data-i="nav-why">יתרונות</a>
-    <a href="#ai" data-i="nav-ai">העוזר</a>
-    <a href="#day" data-i="nav-day">יום בחממה</a>
-    <a href="#how" data-i="nav-how">איך זה עובד</a>
+    <a href="#field" data-i="nav-field">מה רואים</a>
+    <a href="#sensors" data-i="nav-sensors">חיישנים</a><a href="#control" data-i="nav-control">בקרים</a>
+    <a href="#alerts" data-i="nav-alerts">התראות</a>
+    <a href="#ai" data-i="nav-ai">סוכן AI</a>
     <a href="#contact" data-i="nav-contact">יצירת קשר</a>
     <a class="back" href="https://tutaluy.com/" data-i="nav-back">← תותלוי</a>
   </nav>
@@ -32,77 +32,158 @@
 <section class="hero">
   <canvas class="sky" id="sky" aria-hidden="true"></canvas>
   <div class="wrap">
-    <h1 data-i="h1">תקשורת<br>עם הצמח.</h1>
-    <p class="sub" data-i="sub">בינה מלאכותית שלומדת את החממה ואת הגידול שלכם, ומתרגמת את המידע לחיסכון במים, בדשן ובשיפור היבול.</p>
-    <div class="actions"><a class="btn" href="#contact" data-i="cta">דברו איתנו</a><a class="btn ghost" href="#day" data-i="cta2">מה הצמח אומר</a></div>
+    <div class="say">
+      <h1 data-i="h1">AI<br>שבשטח.</h1>
+      <p class="sub" data-i="sub">קורא את החיישנים בחלקה, ואומר לכם מתי וכמה להשקות ולדשן.</p>
+      <div class="actions"><a class="btn" href="#contact" data-i="cta">דברו איתנו</a><a class="btn ghost" href="#field" data-i="cta2">מה רואים במערכת</a></div>
+    </div>
+    <figure class="phone"><img src="../assets/img/nitur-phone.webp" width="780" height="1600" alt="מסך NITUR בטלפון: חממה 1 משקה עכשיו בספיקה 11.6 מ״ק לשעה, 4.8 מ״ק מים ו-3.4 ליטר דשן מתחילת היום, וכפתורים לדילוג ולעצירה" data-alt-en="NITUR on a phone: Greenhouse 1 is irrigating now at 11.6 m³/h, 4.8 m³ of water and 3.4 L of fertiliser since morning, with buttons to skip and to stop"></figure>
   </div>
 </section>
 
 <section class="sec" id="why">
   <div class="wrap">
     <h2 data-i="why-h">להשקות לפי הצמח,<br>לא לפי השעון.</h2>
-    <p class="lede" data-i="why-l">כשרואים מה קורה במצע, כל טיפה מגיעה בדיוק למקום הנכון.</p>
     <div class="promise">
-      <div><div class="big" data-i="pr1">חסוך<br><em>מים.</em></div><p data-i="pr1p">משקים כשהמצע מתייבש, עוצרים כשהניקוז מגיע ליעד.</p></div>
-      <div><div class="big" data-i="pr2">חסוך<br><em>דשן.</em></div><p data-i="pr2p">ה-EC בניקוז מראה מה הצמח באמת קולט. מה שלא נספג – לא מוסיפים.</p></div>
-      <div><div class="big" data-i="pr3">יותר<br><em>יבול.</em></div><p data-i="pr3p">צמח ללא עקה אינו מפיל פרי. מצע יציב מבטיח קטיף יציב.</p></div>
-      <div><div class="big" data-i="pr4">פשוט<br><em>להשתמש.</em></div><p data-i="pr4p">מסך אחד בטלפון ושיחה עם "ניטור", הסוכן הדיגיטלי שלכם.</p></div>
+      <div><div class="big" data-i="pr1">חסוך<br><em>מים.</em></div><p data-i="pr1p">משקים רק כשהמצע מתייבש.</p></div>
+      <div><div class="big" data-i="pr2">חסוך<br><em>דשן.</em></div><p data-i="pr2p">מוסיפים רק מה שהצמח קולט.</p></div>
+      <div><div class="big" data-i="pr3">יותר<br><em>יבול.</em></div><p data-i="pr3p">צמח בלי עקה, קטיף יציב.</p></div>
+      <div><div class="big" data-i="pr4">פשוט<br><em>להשתמש.</em></div><p data-i="pr4p">מסך אחד בטלפון.</p></div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="ai" style="padding-top:0">
+<section class="sec field" id="field">
   <div class="wrap">
-    <h2 data-i="ai-h">עוזר אישי<br>שמכיר את הצמחים.</h2>
-    <p class="lede" data-i="ai-l">עוזר שמכיר את החלקות, הזנים, משטרי ההשקיה והדישון שלכם. מתייעצים איתו בדיוק כמו עם אגרונום שמלווה אתכם כבר עונות רבות.</p>
+    <h2 data-i="field-h">מבט אחד,<br>ומבינים מה קורה.</h2>
+    <p class="lede" data-i="field-l">השקיה אחת, מהמסנן ועד הנקז. לחצו על נקודה.</p>
+  </div>
+  <div class="wrap live"><span class="state" id="state"><i></i><b></b><span></span></span><button type="button" id="pause" hidden></button></div>
+  <div class="scene"><svg viewBox="0 0 1360 440" id="scene" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false"><defs><symbol id="lf" viewBox="0 0 40 26" overflow="visible"><path d="M0 13C6 0 26-3 40 13C26 29 6 26 0 13Z"/><path d="M2 13H34" stroke="#2F7A4A" stroke-width="1.5" fill="none"/></symbol></defs><rect x="-1400" y="396" width="4000" height="44" fill="#DDE2D8"/><path d="M-1400 396H2600" stroke="#B9C1B4" stroke-width="2"/><g class="st" data-s="climate"><path d="M44 396V196C44 96 170 40 310 40S576 96 576 196V396" fill="#fff" fill-opacity=".72" stroke="#A9B0A9" stroke-width="5"/><path d="M176 396V68M444 396V68M44 196H576" stroke="#A9B0A9" stroke-width="2" opacity=".5"/><circle cx="104" cy="52" r="26" fill="#F2C14E"/><path d="M104 10v-8M104 94v8M62 52h-8M146 52h8M74 22l-6-6M134 22l6-6M74 82l-6 6M134 82l6 6" stroke="#F2C14E" stroke-width="5" stroke-linecap="round"/><path d="M136 78H486" stroke="#8B938D" stroke-width="3"/><g id="shade"><path d="M486 78q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0q-8.5 20-17 0Z" fill="#C9CFC8" stroke="#8B938D" stroke-width="1.5"/></g><path d="M212 80V92" stroke="#5E6761" stroke-width="3"/><circle cx="212" cy="117" r="26" fill="#fff" stroke="#434A45" stroke-width="4"/><g transform="translate(212 117)"><g class="fan"><path d="M0 0C-9-6-9-19 0-21C6-17 6-6 0 0Z" fill="#5E6761" transform="rotate(0)"/><path d="M0 0C-9-6-9-19 0-21C6-17 6-6 0 0Z" fill="#5E6761" transform="rotate(120)"/><path d="M0 0C-9-6-9-19 0-21C6-17 6-6 0 0Z" fill="#5E6761" transform="rotate(240)"/></g><circle r="4.5" fill="#2B302D"/></g><path d="M44 200V392" stroke="#fff" stroke-width="7"/><path d="M44 200V392" stroke="#B9C1B4" stroke-width="2"/><rect id="roll" x="37" y="200" width="14" height="110" fill="#8FB79B"/><rect id="rollbar" x="32" y="306" width="24" height="9" rx="4.5" fill="#434A45"/><path d="M310 42V96" stroke="#5E6761" stroke-width="3"/><rect x="288" y="94" width="44" height="50" rx="6" fill="#434A45"/><path d="M288 106h44M288 118h44M288 130h44" stroke="#E9EBE6" stroke-width="4"/><circle cx="310" cy="152" r="5" fill="#00C062"/></g><path class="pipe" d="M2600 316H590" stroke="#1D6BD6" stroke-width="22"/><path d="M2600 309H590" stroke="#fff" stroke-width="4" opacity=".35"/><path class="flow" d="M2600 318H590" stroke="#fff" stroke-width="3" stroke-dasharray="10 14" opacity=".8"/><path class="pipe" d="M596 316C560 316 556 238 520 238H92" stroke="#1D6BD6" stroke-width="9" fill="none" stroke-linecap="round"/><g class="st" data-s="filter"><g transform="translate(1196 0)"><rect x="22" y="296" width="16" height="42" rx="4" fill="#434A45"/><rect x="104" y="296" width="16" height="42" rx="4" fill="#434A45"/><path d="M36 300h70v32H36Z" fill="#1F5A38"/><path d="M42 252c0-16 12-24 29-24s29 8 29 24v110c0 12-12 20-29 20s-29-8-29-20Z" fill="#2F7A4A"/><path d="M42 258h58M42 356h58" stroke="#1F5A38" stroke-width="5"/><rect x="54" y="272" width="34" height="70" rx="5" fill="#E8EBE4"/><path d="M54 283h34M54 294h34M54 305h34M54 316h34M54 327h34M65 272v70M77 272v70" stroke="#8FA598" stroke-width="2"/><rect x="62" y="382" width="18" height="14" fill="#434A45"/></g><g class="chip" data-c="filter"><rect x="1194" y="146" width="146" height="54" rx="10"/><text class="k" x="1267" y="166" data-i="c-filter">סינון</text><text class="v" x="1267" y="190" data-i="c-filter-v">תקין</text></g></g><g class="st" data-s="water"><g transform="translate(1016 219)"><path d="M46 82c10 0 12-10 20-12h28c8 2 10 12 20 12v28c-12 0-16 12-34 12s-22-12-34-12Z" fill="#1F4F86"/><circle cx="80" cy="62" r="38" fill="#1F4F86"/><path d="M49 54a32 32 0 0 1 22-22" stroke="#6E9BCD" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="80" cy="62" r="30" fill="#fff"/><path d="M80 34v5" stroke="#5E645F" stroke-width="1.6" transform="rotate(0 80 62)"/><path d="M80 34v5" stroke="#5E645F" stroke-width="1.6" transform="rotate(36 80 62)"/><path d="M80 34v5" stroke="#5E645F" stroke-width="1.6" transform="rotate(72 80 62)"/><path d="M80 34v5" stroke="#5E645F" stroke-width="1.6" transform="rotate(108 80 62)"/><path d="M80 34v5" stroke="#5E645F" stroke-width="1.6" transform="rotate(144 80 62)"/><path d="M80 34v5" stroke="#5E645F" stroke-width="1.6" transform="rotate(180 80 62)"/><path d="M80 34v5" stroke="#5E645F" stroke-width="1.6" transform="rotate(216 80 62)"/><path d="M80 34v5" stroke="#5E645F" stroke-width="1.6" transform="rotate(252 80 62)"/><path d="M80 34v5" stroke="#5E645F" stroke-width="1.6" transform="rotate(288 80 62)"/><path d="M80 34v5" stroke="#5E645F" stroke-width="1.6" transform="rotate(324 80 62)"/><rect x="62" y="66" width="36" height="12" rx="2" fill="#2B302D"/><path d="M71 66v12M80 66v12M89 66v12" stroke="#fff"/><path class="needle" d="M80 58V42" stroke="#C4483A" stroke-width="3" stroke-linecap="round"/><circle cx="80" cy="57" r="3" fill="#2B302D"/><rect x="28" y="77" width="18" height="38" rx="4" fill="#434A45"/><path d="M33 80v32M37 80v32M41 80v32" stroke="#2B302D" stroke-width="2"/><rect x="114" y="77" width="18" height="38" rx="4" fill="#434A45"/><path d="M119 80v32M123 80v32M127 80v32" stroke="#2B302D" stroke-width="2"/></g></g><g class="st" data-s="fert"><g transform="translate(884 178) scale(.62)"><rect x="54" y="8" width="52" height="14" rx="4" fill="#2B302D"/><rect x="60" y="20" width="40" height="10" fill="#434A45"/><path d="M22 50c0-14 18-22 38-22h40c20 0 38 8 38 22v122c0 7-5 12-12 12H34c-7 0-12-5-12-12Z" fill="#fff" stroke="#A9B0A9" stroke-width="3"/><path d="M25 98c14-6 26-6 37 0s25 6 37 0 24-6 36 0V171c0 6-4 10-10 10H35c-6 0-10-4-10-10Z" fill="#7A5CD0"/><path d="M36 62v96" stroke="#fff" stroke-width="5" opacity=".35" stroke-linecap="round"/><rect x="14" y="184" width="132" height="7" rx="2" fill="#2B302D"/></g><g transform="translate(796 178) scale(.62)"><rect x="54" y="8" width="52" height="14" rx="4" fill="#2B302D"/><rect x="60" y="20" width="40" height="10" fill="#434A45"/><path d="M22 50c0-14 18-22 38-22h40c20 0 38 8 38 22v122c0 7-5 12-12 12H34c-7 0-12-5-12-12Z" fill="#fff" stroke="#A9B0A9" stroke-width="3"/><path d="M25 128c14-6 26-6 37 0s25 6 37 0 24-6 36 0V171c0 6-4 10-10 10H35c-6 0-10-4-10-10Z" fill="#B4761A"/><path d="M36 62v96" stroke="#fff" stroke-width="5" opacity=".35" stroke-linecap="round"/><rect x="14" y="184" width="132" height="7" rx="2" fill="#2B302D"/></g><path d="M844 296v24M934 296v24" stroke="#7A5CD0" stroke-width="7"/><g transform="translate(846 320) scale(.62)"><rect x="22" y="112" width="118" height="8" rx="2" fill="#2B302D"/><path d="M40 112l5-14h12l5 14ZM72 112l5-14h12l5 14ZM102 112l4-12h14l4 12Z" fill="#434A45"/><rect x="14" y="54" width="16" height="42" rx="7" fill="#4B3790"/><rect x="28" y="50" width="66" height="50" rx="7" fill="#7A5CD0"/><path d="M34 60h54M34 68h54M34 76h54M34 84h54M34 92h54" stroke="#5F44B2" stroke-width="3"/><rect x="46" y="36" width="30" height="16" rx="3" fill="#4B3790"/><circle cx="61" cy="44" r="4" fill="#00C062"/><rect x="92" y="62" width="10" height="26" fill="#5E6761"/><rect x="105" y="20" width="16" height="40" fill="#434A45"/><rect x="101" y="16" width="24" height="9" rx="2" fill="#2B302D"/><circle cx="113" cy="76" r="28" fill="#2B302D"/><circle cx="113" cy="76" r="19" fill="#E9EBE6"/><path d="M113 76c2-8 8-11 12-9M113 76c6 5 5 12 1 15M113 76c-8 3-14-1-14-6" fill="none" stroke="#7A5CD0" stroke-width="5" stroke-linecap="round"/><circle cx="113" cy="76" r="4" fill="#2B302D"/></g><path d="M844 300h18v62M934 300h-8v34" stroke="#7A5CD0" stroke-width="5" fill="none"/></g><g class="st" data-s="valve"><g transform="translate(606 219)"><path d="M46 82C58 82 58 72 66 70h28c8 2 8 12 20 12v28c-13 0-17 14-34 14s-21-14-34-14Z" fill="#2B302D"/><path d="M58 60c0-24 44-24 44 0Z" fill="#434A45"/><path d="M64 55c3-9 10-12 17-12" stroke="#5E6761" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="50" y="59" width="60" height="13" rx="4" fill="#434A45"/><circle cx="57" cy="65.5" r="2.6" fill="#A9B0A9"/><circle cx="72" cy="65.5" r="2.6" fill="#A9B0A9"/><circle cx="88" cy="65.5" r="2.6" fill="#A9B0A9"/><circle cx="103" cy="65.5" r="2.6" fill="#A9B0A9"/><path d="M90 26c20 0 14-18 34-18" stroke="#2B302D" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="69" y="16" width="22" height="28" rx="4" fill="#3E8F5A"/><rect x="72" y="20" width="4" height="20" rx="2" fill="#fff" opacity=".4"/><rect x="74" y="10" width="12" height="7" rx="2" fill="#2B302D"/><path d="M90 97H70m7-7-7 7 7 7" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="28" y="77" width="18" height="38" rx="4" fill="#434A45"/><path d="M33 80v32M37 80v32M41 80v32" stroke="#2B302D" stroke-width="2"/><rect x="114" y="77" width="18" height="38" rx="4" fill="#434A45"/><path d="M119 80v32M123 80v32M127 80v32" stroke="#2B302D" stroke-width="2"/></g></g><g class="plants"><g transform="translate(168 262)"><path d="M0 0C-2-20-14-34-22-44M0 0C1-26 4-44 2-66M0 0C4-18 18-30 28-40" stroke="#3E7D4F" stroke-width="4" fill="none" stroke-linecap="round"/><use href="#lf" width="40" height="26" y="-13" fill="#4E9B63" transform="translate(-22 -44) rotate(200) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#5FAE74" transform="translate(-22 -44) rotate(250) scale(1)"/><use href="#lf" width="40" height="26" y="-13" fill="#3E8F5A" transform="translate(-20 -44) rotate(150) scale(0.9)"/><use href="#lf" width="40" height="26" y="-13" fill="#5FAE74" transform="translate(2 -66) rotate(215) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#4E9B63" transform="translate(2 -66) rotate(270) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#3E8F5A" transform="translate(2 -66) rotate(325) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#4E9B63" transform="translate(28 -40) rotate(-20) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#5FAE74" transform="translate(28 -40) rotate(-75) scale(1)"/><use href="#lf" width="40" height="26" y="-13" fill="#3E8F5A" transform="translate(28 -40) rotate(30) scale(0.9)"/></g><g transform="translate(300 262)"><path d="M0 0C-2-20-14-34-22-44M0 0C1-26 4-44 2-66M0 0C4-18 18-30 28-40" stroke="#3E7D4F" stroke-width="4" fill="none" stroke-linecap="round"/><use href="#lf" width="40" height="26" y="-13" fill="#4E9B63" transform="translate(-22 -44) rotate(200) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#5FAE74" transform="translate(-22 -44) rotate(250) scale(1)"/><use href="#lf" width="40" height="26" y="-13" fill="#3E8F5A" transform="translate(-20 -44) rotate(150) scale(0.9)"/><use href="#lf" width="40" height="26" y="-13" fill="#5FAE74" transform="translate(2 -66) rotate(215) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#4E9B63" transform="translate(2 -66) rotate(270) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#3E8F5A" transform="translate(2 -66) rotate(325) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#4E9B63" transform="translate(28 -40) rotate(-20) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#5FAE74" transform="translate(28 -40) rotate(-75) scale(1)"/><use href="#lf" width="40" height="26" y="-13" fill="#3E8F5A" transform="translate(28 -40) rotate(30) scale(0.9)"/></g><g transform="translate(432 262)"><path d="M0 0C-2-20-14-34-22-44M0 0C1-26 4-44 2-66M0 0C4-18 18-30 28-40" stroke="#3E7D4F" stroke-width="4" fill="none" stroke-linecap="round"/><use href="#lf" width="40" height="26" y="-13" fill="#4E9B63" transform="translate(-22 -44) rotate(200) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#5FAE74" transform="translate(-22 -44) rotate(250) scale(1)"/><use href="#lf" width="40" height="26" y="-13" fill="#3E8F5A" transform="translate(-20 -44) rotate(150) scale(0.9)"/><use href="#lf" width="40" height="26" y="-13" fill="#5FAE74" transform="translate(2 -66) rotate(215) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#4E9B63" transform="translate(2 -66) rotate(270) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#3E8F5A" transform="translate(2 -66) rotate(325) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#4E9B63" transform="translate(28 -40) rotate(-20) scale(1.05)"/><use href="#lf" width="40" height="26" y="-13" fill="#5FAE74" transform="translate(28 -40) rotate(-75) scale(1)"/><use href="#lf" width="40" height="26" y="-13" fill="#3E8F5A" transform="translate(28 -40) rotate(30) scale(0.9)"/></g></g><path class="drip" d="M196 243v18M328 243v18M460 243v18" stroke="#1D6BD6" stroke-width="4" stroke-linecap="round" stroke-dasharray="4 8"/><g class="st" data-s="sub"><path d="M96 262H524V318H96Z" fill="#8A5F43"/><path d="M96 286C150 278 200 292 260 284S400 292 524 282V318H96Z" fill="#6B4632"/><path d="M96 262H524V318H96Z" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/><path d="M92 258H528V322H92Z" fill="none" stroke="#A9B0A9" stroke-width="2"/><path d="M366 262v38M376 262v44M386 262v38" stroke="#E9EBE6" stroke-width="4" stroke-linecap="round"/><rect x="356" y="234" width="40" height="30" rx="5" fill="#2B302D"/><circle cx="376" cy="249" r="5" fill="#00C062"/></g><g class="berries"><g transform="translate(168 262)"><path d="M4-4C24-14 36-4 38 8" stroke="#5FAE74" stroke-width="3" fill="none"/><path d="M38 8c10-3 13 5 9 14-3 6-7 9-9 11-3-2-8-6-10-12-3-8 1-15 10-13Z" fill="#C8372D"/><path d="M30 9l8-3 8 4-8 3Z" fill="#3E8F5A"/></g><g transform="translate(300 262)"><path d="M4-4C24-14 36-4 38 8" stroke="#5FAE74" stroke-width="3" fill="none"/><path d="M38 8c10-3 13 5 9 14-3 6-7 9-9 11-3-2-8-6-10-12-3-8 1-15 10-13Z" fill="#C8372D"/><path d="M30 9l8-3 8 4-8 3Z" fill="#3E8F5A"/></g><g transform="translate(432 262)"><path d="M4-4C24-14 36-4 38 8" stroke="#5FAE74" stroke-width="3" fill="none"/><path d="M38 8c10-3 13 5 9 14-3 6-7 9-9 11-3-2-8-6-10-12-3-8 1-15 10-13Z" fill="#C8372D"/><path d="M30 9l8-3 8 4-8 3Z" fill="#3E8F5A"/></g></g><g class="st" data-s="drain"><path d="M84 324H536L528 338H92Z" fill="#E9EBE6" stroke="#A9B0A9" stroke-width="2"/><path d="M500 338V396M120 338V396" stroke="#A9B0A9" stroke-width="6"/><path d="M232 338h28v14h-28Z" fill="#434A45"/><path class="drip" d="M246 352v18" stroke="#1D6BD6" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 8"/><path d="M212 366h68l-8 30h-52Z" fill="#fff" stroke="#A9B0A9" stroke-width="3"/><path d="M217 382h58l-4 13h-50Z" fill="#1D6BD6"/><circle cx="294" cy="374" r="5" fill="#00C062"/></g><g class="chips"><g class="st" data-s="water"><g class="chip" data-c="water"><rect x="1025.0" y="146" width="142" height="54" rx="10"/><text x="1096" y="164" class="k" data-i="c-water">ספיקה, מ״ק/ש׳</text><text x="1096" y="191" class="v" direction="ltr">11.6</text></g></g><g class="st" data-s="fert"><g class="chip" data-c="fert"><rect x="825.0" y="112" width="142" height="54" rx="10"/><text x="896" y="130" class="k" data-i="c-fert">דשן, ל׳/ש׳</text><text x="896" y="157" class="v" direction="ltr">38</text></g></g><g class="st" data-s="valve"><g class="chip" data-c="valve"><rect x="615.0" y="146" width="142" height="54" rx="10"/><text x="686" y="164" class="k" data-i="c-valve">מגוף</text><text x="686" y="191" class="v" direction="ltr">3:10</text></g></g><g class="st" data-s="sub"><g class="chip" data-c="sub"><rect x="104.0" y="340" width="100" height="54" rx="10"/><text x="154" y="358" class="k" data-i="c-sub">רטיבות</text><text x="154" y="385" class="v" direction="ltr">75.3%</text></g></g><g class="st" data-s="drain"><g class="chip" data-c="drain"><rect x="350.0" y="340" width="100" height="54" rx="10"/><text x="400" y="358" class="k" data-i="c-drain">נקז</text><text x="400" y="385" class="v" direction="ltr">24%</text></g></g><g class="st" data-s="climate"><g class="chip" data-c="climate"><rect x="360.0" y="88" width="100" height="54" rx="10"/><text x="410" y="106" class="k" data-i="c-climate">חום</text><text x="410" y="133" class="v" direction="ltr">31°</text></g></g></g></svg></div>
+  <div class="wrap">
+    <div class="talk" id="talk" hidden><span class="who" data-i="talk-who">סוכן AI</span><p class="msg me"></p><p class="msg ai"></p></div>
+    <div class="tabs" role="tablist" aria-label="נקודות בקו ההשקיה"><button type="button" role="tab" id="t-filter" aria-controls="p-filter" data-i="s-filter-t">סינון</button><button type="button" role="tab" id="t-water" aria-controls="p-water" data-i="s-water-t">מים</button><button type="button" role="tab" id="t-fert" aria-controls="p-fert" data-i="s-fert-t">דשן</button><button type="button" role="tab" id="t-valve" aria-controls="p-valve" data-i="s-valve-t">מגופים</button><button type="button" role="tab" id="t-sub" aria-controls="p-sub" data-i="s-sub-t">מצע</button><button type="button" role="tab" id="t-drain" aria-controls="p-drain" data-i="s-drain-t">נקז</button><button type="button" role="tab" id="t-climate" aria-controls="p-climate" data-i="s-climate-t">סביבה</button></div>
+    <div class="reads">
+      <div class="read" role="tabpanel" id="p-filter" aria-labelledby="t-filter">
+        <div><h3 data-i="s-filter-q">המסנן נקי?</h3><p data-i="s-filter-p">הספיקה יורדת? מקבלים התראה לפני שהצמח מרגיש.</p></div>
+        <div class="val"><b>98%</b><span data-i="s-filter-u">מהספיקה הרגילה</span><svg viewBox="0 0 300 60" aria-hidden="true"><g class="rtl-bar"><rect y="24" width="300" height="12" fill="#E8EBE4"/><rect x="6" y="24" width="294" height="12" fill="#2F7A4A"/><path d="M45 16v28" stroke="#C9931A" stroke-width="2"/></g></svg><small data-i="s-filter-c">הקו הכתום: סף ההתראה, 85%</small></div>
+      </div>
+      <div class="read" role="tabpanel" id="p-water" aria-labelledby="t-water">
+        <div><h3 data-i="s-water-q">כמה מים באמת הגיעו?</h3><p data-i="s-water-p">כל ליטר נספר ומושווה לתוכנית.</p></div>
+        <div class="val"><b>4.8</b><span data-i="s-water-u">מ״ק היום</span><svg viewBox="0 0 300 60" aria-hidden="true"><rect y="24" width="300" height="12" fill="#E8EBE4"/><rect class="rtl-bar" x="150" y="24" width="150" height="12" fill="#1D6BD6"/></svg><small data-i="s-water-c">מתוך 9.6 מ״ק מתוכננים</small></div>
+      </div>
+      <div class="read" role="tabpanel" id="p-fert" aria-labelledby="t-fert">
+        <div><h3 data-i="s-fert-q">הדשן נכנס כמו שצריך?</h3><p data-i="s-fert-p">כמה הזריקה כל משאבה, וכמה נשאר במיכל.</p></div>
+        <div class="val"><b>2.05</b><span data-i="s-fert-u">EC בטפטפת</span><svg viewBox="0 0 300 60" aria-hidden="true"><g fill="#7A5CD0"><rect x="0" y="18" width="30" height="42"/><rect x="45" y="14" width="30" height="46"/><rect x="90" y="20" width="30" height="40"/><rect x="135" y="16" width="30" height="44"/><rect x="180" y="15" width="30" height="45"/><rect x="225" y="19" width="30" height="41"/><rect x="270" y="16" width="30" height="44"/></g></svg><small data-i="s-fert-c">pH 6.1 · בעמודות: דשן ליום, שבוע אחרון</small></div>
+      </div>
+      <div class="read" role="tabpanel" id="p-valve" aria-labelledby="t-valve">
+        <div><h3 data-i="s-valve-q">מה משקה עכשיו?</h3><p data-i="s-valve-p">איזה מגוף פתוח, כמה נשאר ומי הבא בתור.</p></div>
+        <div class="val"><b>4</b><span data-i="s-valve-u">דק׳ נותרו</span><svg viewBox="0 0 300 60" aria-hidden="true"><g class="rtl-bar"><rect x="204" y="24" width="96" height="12" fill="#1D6BD6"/><rect x="102" y="24" width="96" height="12" fill="#E8EBE4"/><rect x="138" y="24" width="60" height="12" fill="#1D6BD6"/><rect x="0" y="24" width="96" height="12" fill="#E8EBE4"/></g></svg><small data-i="s-valve-c">חממה 1 פתוחה · אחריה חממה 2</small></div>
+      </div>
+      <div class="read" role="tabpanel" id="p-sub" aria-labelledby="t-sub">
+        <div><h3 data-i="s-sub-q">הצמח צמא?</h3><p data-i="s-sub-p">הרטיבות לאורך היום, עם כל השקיה מסומנת.</p></div>
+        <div class="val"><b>75.3%</b><span data-i="s-sub-u">רטיבות במצע</span><svg viewBox="0 0 300 60" aria-hidden="true"><path d="M40 4v56M112 4v56M184 4v56M256 4v56" stroke="#1D6BD6" stroke-width="1.5" stroke-dasharray="3 4"/><path d="M0 40L40 48C48 10 56 14 64 20C84 32 98 40 112 46C120 9 128 14 136 20C156 33 170 41 184 47C192 10 200 14 208 20C228 32 242 40 256 46C264 9 272 13 280 18L300 26" fill="none" stroke="#1F5A38" stroke-width="2.5" stroke-linejoin="round"/></svg><small data-i="s-sub-c">ממוצע של 2 חיישנים</small></div>
+      </div>
+      <div class="read" role="tabpanel" id="p-drain" aria-labelledby="t-drain">
+        <div><h3 data-i="s-drain-q">כמה יצא למטה?</h3><p data-i="s-drain-p">אחוז הנקז אחרי כל השקיה, וכמה מלח נשאר במצע.</p></div>
+        <div class="val"><b>24%</b><span data-i="s-drain-u">נקז</span><svg viewBox="0 0 300 60" aria-hidden="true"><g class="rtl-bar"><rect y="24" width="300" height="12" fill="#E8EBE4"/><rect x="120" y="24" width="60" height="12" fill="#BFE3CC"/><rect id="drainbar" x="156" y="24" width="144" height="12" fill="#2F7A4A"/><path d="M180 16v28M120 16v28" stroke="#2F7A4A" stroke-width="2"/></g></svg><small data-i="s-drain-c">בתוך היעד, 20% עד 30%</small></div>
+      </div>
+      <div class="read" role="tabpanel" id="p-climate" aria-labelledby="t-climate">
+        <div><h3 data-i="s-climate-q">מה קורה סביב הצמח?</h3><p data-i="s-climate-p">חום, לחות וקרינה מפעילים מאווררים, מסך ווילון.</p></div>
+        <div class="val"><b>31°</b><span data-i="s-climate-u">בחממה</span><svg viewBox="0 0 300 60" aria-hidden="true"><path d="M0 52C50 52 70 46 110 26C140 11 160 8 185 12C225 19 240 44 300 50" fill="none" stroke="#C9931A" stroke-width="2.5"/><circle cx="185" cy="12" r="5" fill="#C9931A"/></svg><small data-i="s-climate-c">טמפרטורה עכשיו</small></div>
+      </div>
+    </div>
+    <p class="note" data-i="field-n">הדמיה עם נתוני דוגמה.</p>
+  </div>
+</section>
+
+<section class="sec" id="sensors">
+  <div class="wrap">
+    <h2 data-i="sn-h">חיישנים.<br><em>מה מודדים.</em></h2>
+    <ul class="sens">
+      <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 9h24M9 9v17M16 9v12M23 9v17"/></svg><h3 data-i="sn1">רטיבות במצע</h3><b dir="ltr">69%</b><span data-i="sn1s">מתי הצמח צמא</span></li>
+      <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 16l5-6M16 5v3M27 16h-3M5 16h3"/></svg><h3 data-i="sn2">מד מים</h3><b dir="ltr">11.6</b><span data-i="sn2s">מ״ק לשעה</span></li>
+      <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 8h22M8 22h16l-2 6H10ZM16 11v7"/></svg><h3 data-i="sn3">נקז</h3><b dir="ltr">24%</b><span data-i="sn3s">כמה יצא למטה</span></li>
+      <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8M14 4v9L6 26a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2L18 13V4M10 20h12"/></svg><h3 data-i="sn4">EC ו-pH</h3><b dir="ltr">2.05 · 6.1</b><span data-i="sn4s">בטפטפת ובנקז</span></li>
+      <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M8 8h16v18a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2ZM12 4h8v4M8 17h16"/></svg><h3 data-i="sn5">מיכלי דשן</h3><b dir="ltr">62%</b><span data-i="sn5s">כמות והרכב</span></li>
+      <li><svg class="ic" viewBox="0 0 32 32" aria-hidden="true"><path d="M13 18V7a3 3 0 0 1 6 0v11a6 6 0 1 1-6 0ZM16 12v10"/></svg><h3 data-i="sn6">חום ולחות</h3><b dir="ltr">31° · 64%</b><span data-i="sn6s">בתוך החממה</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec tint" id="ai">
+  <div class="wrap">
+    <h2 data-i="ai-h">סוכן AI<br>שמכיר את הצמחים.</h2>
+    <p class="lede" data-i="ai-l">כמו אגרונום שמלווה אתכם כבר עונות רבות.</p>
     <div class="day">
       <ol class="path">
-        <li><div class="tag" data-i="a1t">לומד</div><h3 data-i="a1h">איך אתם מגדלים</h3><p data-i="a1p">נתוני השקיה, דישון, זנים ומועדי שתילה. בכל עונה הוא לומד להכיר אתכם טוב יותר.</p></li>
-        <li><div class="tag" data-i="a2t">קשוב</div><h3 data-i="a2h">לצורכי הצמח</h3><p data-i="a2p">החיישנים מדווחים מה מתרחש במצע, והעוזר משקלל זאת עם תנאי מזג האוויר ושלב הגידול.</p></li>
-        <li><div class="tag" data-i="a3t">משקלל</div><h3 data-i="a3h">לכדי תובנה אחת</h3><p data-i="a3p">המלצה והסבר מנומק המוכנים להזנה בבקר. אתם מחליטים – הוא זוכר.</p></li>
+        <li><div class="tag" data-i="a1t">לומד</div><h3 data-i="a1h">איך אתם מגדלים</h3><p data-i="a1p">זנים, מועדים ולקחים מכל עונה.</p></li>
+        <li><div class="tag" data-i="a2t">קשוב</div><h3 data-i="a2h">לצורכי הצמח</h3><p data-i="a2p">חיישנים, מזג אוויר ושלב הגידול.</p></li>
+        <li><div class="tag" data-i="a3t">משקלל</div><h3 data-i="a3h">לכדי תובנה אחת</h3><p data-i="a3p">המלצה עם הסבר. אתם מחליטים.</p></li>
       </ol>
-      <div class="screen chat" aria-label="שיחה לדוגמה עם העוזר">
-        <div class="top"><b data-i="ch-top">העוזר · חממה 91</b><span data-i="ch-time">הודעת אמת</span></div>
+      <div class="screen chat" aria-label="שיחה לדוגמה עם הסוכן">
+        <div class="top"><b data-i="ch-top">הסוכן · חממה 91</b><span data-i="ch-time">מבוסס על הודעת אמת</span></div>
         <div class="msg me" data-i="m4">סקירה יומית תמציתית.</div>
-        <div class="msg ai wide" data-i="m5">היום עבר כשורה. שני נושאים לתשומת לבכם:<br><b>חלקה 5:</b> בשעות הבוקר ניתנו 300 ל' בלבד במשך 60 דקות (ספיקה נמוכה של 0.3 מ"ק לשעה), ובסיום ההשקיה התקבלה שגיאה. מומלץ לבדוק אם המסנן או הטפטפות נסתמו.<br><b>חלקה 4:</b> הרטיבות גבוהה ויציבה (85%–86%), אך שק המדידה כמעט לא הפיק ניקוז לאחר השקיית הבוקר (0.12 ל' בלבד). נראה שהשורה עדיין בתהליך הרטבה לאחר היובש; אבדוק שוב מחר בבוקר.<br><b>חלקה 3:</b> רמת הניקוז עלתה במשך היום (25% בבוקר ו-41%–43% בצהריים, עדיין מתחת לסף 50%). אם המגמה תימשך גם מחר, נפחית פולס אחד. <b>חלקה 2:</b> הפולסים המקוצרים פעלו כמתוכנן. <b>חלקה 1:</b> פולס הצהריים השיג את מטרתו; הרטיבות נשמרה על 60%–61.7% לאורך כל היום, במרחק בטוח מהסף. <b>חלקות 6–7:</b> תקינות לחלוטין.</div>
-        <div class="ask"><span data-i="ask">שאלו את העוזר…</span><b>↵</b></div>
+        <div class="msg ai wide" data-i="m5">היום עבר כשורה. נושא אחד לתשומת לבכם:<br><b>חלקה 5:</b> בבוקר ניתנו 300 ל' בלבד ב-60 דקות. מומלץ לבדוק אם המסנן או הטפטפות נסתמו.<br><b>שאר החלקות:</b> תקינות.</div>
+        <div class="ask"><span data-i="ask">שאלו את הסוכן…</span><b>↵</b></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="day" style="padding-top:0">
-  <div class="wrap">
-    <h2 data-i="day-h">יום<br>לדוגמה.</h2>
-    <p class="lede" data-i="day-l">מה רואים על המסך, וכיצד פועלים לפיו.</p>
-    <div class="day">
-      <ol class="path">
-        <li><div class="tag">06:00</div><h3 data-i="d1h">בוקר</h3><p data-i="d1p">סקירת נתוני הלילה על המסך. העוזר מגבש את תוכנית ההשקיה להיום; אתם מאשרים ומעדכנים בבקר.</p></li>
-        <li><div class="tag">12:30</div><h3 data-i="d2h">צהריים</h3><p data-i="d2p">קרינת שמש חזקה וקצב צריכה מוגבר בצמחים. העוזר ממליץ לצמצם את מרווחי ההשקיה; אתם מאשרים.</p></li>
-        <li><div class="tag">17:45</div><h3 data-i="d3h">ערב</h3><p data-i="d3p">כל היחידות נסרקו. הכל שקט.</p></li>
-      </ol>
-      <figure class="shot"><div class="shot-scroll"><img src="../assets/img/nitur-screen.webp" alt="מסך NITUR: השקיה שהתחילה ב-07:58, רטיבות מצע 75.3% לאורך 24 שעות, ונקז 6% בתוך היעד" width="1503" height="302" loading="lazy" decoding="async"></div></figure>
+<section class="sec" id="control">
+  <div class="wrap split">
+    <div>
+      <h2 data-i="con-h">בקרים.<br><em>מה מפעילים.</em></h2>
+      <p class="lede" data-i="con-l">מהטלפון, לפי שעה או לפי חיישן.</p>
+      <div class="duo">
+        <div><h3 dir="ltr">NITUR S</h3><b data-i="col-s">לאתר קטן</b><span data-i="r7b">עד 12 מגופים</span><span data-i="r6b">מעקב EC ו-pH</span></div>
+        <div><h3 dir="ltr">NITUR C</h3><b data-i="col-c">לדישון מבוקר</b><span data-i="r7c">ניתן להרחבה</span><span data-i="r6c">בקרת EC ו-pH</span></div>
+      </div>
+      <p class="note" data-i="con-n">ממשיכים לעבוד גם בלי אינטרנט. המערכת תומכת גם בבקרי השקיה אחרים.</p>
+    </div>
+    <ul class="screen runs">
+      <li class="on"><span data-i="cd1">השקיה</span><b data-i="cd1s">חממה 1 פתוחה</b></li>
+      <li class="on"><span data-i="cd2">דישון</span><b data-i="cd2s">לפי EC ו-pH</b></li>
+      <li class="on"><span data-i="cd3">סינון</span><b data-i="cd3s">ספיקה תקינה</b></li>
+      <li class="on"><span data-i="cd4">מסחררים</span><b data-i="cd4s">פועלים</b></li>
+      <li class="on"><span data-i="cd5">מאווררים</span><b data-i="cd5s">מעל 30°</b></li>
+      <li><span data-i="cd6">מסך טרמי</span><b data-i="cd6s">ב-17:30</b></li>
+      <li><span data-i="cd7">גובה וילון</span><b data-i="cd7s">ב-18:00</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec alerts" id="alerts">
+  <div class="wrap split">
+    <div>
+      <h2 data-i="al-h">מצלצל<br>רק כשצריך.</h2>
+      <p class="lede" data-i="al-l">תקלה שמסכנת את הצמח מגיעה מיד. כל השאר מחכה לסיכום היומי.</p>
+    </div>
+    <div class="screen">
+      <div class="top"><b data-i="al-now">מיד</b></div>
+      <div class="ring"><b data-i="al1h">אין זרימה בהשקיה · חממה 2</b><p data-i="al1p">בדקו מגוף, משאבה ומד מים.</p></div>
+      <div class="ring"><b data-i="al2h">חסר דשן ממשאבה 2 · חממה 1</b><p data-i="al2p">בדקו את המשאבה ואת המיכל.</p></div>
+      <div class="ring"><b data-i="al3h">pH נקז נמוך · חממה 3</b><p data-i="al3p">בדקו את מינון החומצה.</p></div>
+      <div class="top later"><b data-i="al-dig">בסיכום היומי</b></div>
+      <ul class="digest"><li data-i="al4">ספיקה נמוכה במגוף 4, 71% מהרגיל.</li><li data-i="al5">השקיה ארוכה מהרגיל במנהרה.</li><li data-i="al6">רטיבות מתחת לסף בחלקה 5.</li></ul>
     </div>
   </div>
 </section>
 
-<section class="sec" id="how" style="padding-top:0">
+<section class="sec" id="how">
   <div class="wrap">
-    <h2 data-i="how-h">פתרון כולל,<br>לא רק ציוד.</h2>
-    <p class="lede" data-i="how-l">מודדים רק מה שהגידול צריך. ההתקנה כלולה כחלק בלתי נפרד מהפרויקט.</p>
+    <h2 data-i="how-h">מתקינים,<br>מחברים, רואים.</h2>
     <ol class="steps">
-      <li><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="21" y="6" width="14" height="12" rx="2"/><path d="M24 18v8M28 18v10M32 18v8"/><path d="M24 26l-2 22M28 28v20M32 26l2 22"/><path d="M8 48h40"/></svg>
-        <h3 data-i="st1h">מדידה במצע או בקרקע</h3><p data-i="st1p">לחות, חומציות, מוליכות, הזנה, טמפרטורה ונקז.</p></li>
-      <li><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="16" width="40" height="28" rx="3"/><path d="M16 26h14M16 33h20"/><path d="M40 8v8M40 8a6 6 0 0 1 6 6"/><circle cx="41" cy="30" r="2" fill="currentColor"/></svg>
-        <h3 data-i="st2h">איסוף נתונים ולמידה</h3><p data-i="st2p">התממשקות לרוב בקרי ההשקיה הנפוצים. הנתונים מוזרמים לענן, והמערכת לומדת את מאפייני החממה.</p></li>
-      <li><svg viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="6" width="22" height="44" rx="4"/><path d="M24 11h8"/><path d="M22 34l5-8 4 5 3-3" /><path d="M22 40h12"/></svg>
-        <h3 data-i="st3h">שליטה וניטור</h3><p data-i="st3p">בטלפון ובמחשב. מעקב בזמן אמת, סיכום לילה והתראות מידיות במקרה של חריגה.</p></li>
+      <li><span class="n">1</span><h3 data-i="st1h">בוחרים מה למדוד</h3><p data-i="st1p">לפי הגידול ומה שכבר מותקן.</p></li>
+      <li><span class="n">2</span><h3 data-i="st2h">מתקינים ומחברים</h3><p data-i="st2p">ההתקנה כלולה בפרויקט.</p></li>
+      <li><span class="n">3</span><h3 data-i="st3h">נכנסים מהטלפון</h3><p data-i="st3p">נתונים בזמן אמת, סיכום והתראות.</p></li>
     </ol>
     <ul class="points">
-      <li><b data-i="pt1b">הנתונים נשארים שלכם.</b> <span data-i="pt1">גישה מלאה בשרת פרטי או בענן, עם אפשרות מלאה לייצוא נתונים.</span></li>
-      <li><b data-i="pt0b">מתאים גם לקרקע.</b> <span data-i="pt0">מטעים, גידולי שדה ועוד – התאמת חיישנים ייעודית לפי סוג הגידול.</span></li>
-      <li><b data-i="pt2b">צומח עם העסק שלכם.</b> <span data-i="pt2">מתעלה בודדת ועד למערכים של עשרות אלפי צמחים.</span></li>
-      <li><b data-i="pt3b">נשען על ניסיון מעשי.</b> <span data-i="pt3">פותח בשטח ונבחן בתנאי גידול אמיתיים.</span></li>
+      <li><b data-i="pt1b">הנתונים נשארים שלכם</b></li>
+      <li><b data-i="pt0b">מתאים גם לקרקע</b></li>
+      <li><b data-i="pt2b">צומח עם העסק שלכם</b></li>
+      <li><b data-i="pt3b">נשען על ניסיון מעשי</b></li>
     </ul>
   </div>
 </section>
@@ -129,7 +210,7 @@
 
 <footer><div class="wrap">
   <div class="fb"><span class="brand"><img src="../assets/img/nitur-logo.webp" alt="nitur" width="1200" height="450" loading="lazy"></span><span data-i="foot">© NITUR · הרימון 91, מושב אחיטוב · מבית "תותלוי"</span></div>
-  <nav aria-label="קישורים"><a href="#why" data-i="nav-why">למה</a><a href="#ai" data-i="nav-ai">העוזר</a><a href="#day" data-i="nav-day">יום בחממה</a><a href="#how" data-i="nav-how">איך זה עובד</a><a href="https://tutaluy.com/">תותלוי</a><a href="../privacy.html" data-i="f-priv">פרטיות</a><a href="../accessibility.html" data-i="f-acc">נגישות</a></nav>
+  <nav aria-label="קישורים"><a href="#field" data-i="nav-field">מה רואים</a><a href="#sensors" data-i="nav-sensors">חיישנים</a><a href="#control" data-i="nav-control">בקרים</a><a href="#alerts" data-i="nav-alerts">התראות</a><a href="#ai" data-i="nav-ai">סוכן AI</a><a href="#how" data-i="nav-how">איך מתחילים</a><a href="https://tutaluy.com/">תותלוי</a><a href="../privacy.html" data-i="f-priv">פרטיות</a><a href="../accessibility.html" data-i="f-acc">נגישות</a></nav>
 </div></footer>
 </div>
 <script src="../assets/nitur.js" defer></script>
