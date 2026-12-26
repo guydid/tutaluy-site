@@ -224,3 +224,6 @@ footer .fb{display:grid;gap:8px}
 
 html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;color-scheme:light}
 .back{font-size:.9rem;color:var(--ink-2)}
+
+header nav a{white-space:nowrap}
+@media(min-width:901px) and (max-width:1120px){header nav{gap:18px}header nav .back{display:none}}
