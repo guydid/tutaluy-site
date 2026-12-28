@@ -5,7 +5,7 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Fog, Group, Mesh, InstancedMesh, Matrix4, Vector2, Vector3, Quaternion,
   BufferGeometry, BufferAttribute, BoxGeometry, CylinderGeometry, TorusGeometry, LatheGeometry, OctahedronGeometry, TubeGeometry,
   ExtrudeGeometry, ShapeGeometry, PlaneGeometry, CatmullRomCurve3, Shape, MeshStandardMaterial, HemisphereLight, DirectionalLight,
-  DoubleSide, PCFSoftShadowMap, ACESFilmicToneMapping
+  DoubleSide, PCFSoftShadowMap, ACESFilmicToneMapping, CanvasTexture, SRGBColorSpace
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -55,7 +55,7 @@ function start() {
   const mat = (color, rough, metal, extra) => new MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...extra });
   const M = {
     steel: mat('#b9c1c5', .42, .12), dark: mat('#959ea3', .45, .12), rain: mat('#c3cacd', .45, .1, { side: DoubleSide }), wire: mat('#a9b1b5', .4, .1), pvc: mat('#f4f4ef', .5, 0, { side: DoubleSide }),
-    bag: mat('#eceeee', .75, 0), string: mat('#f2efe4', .8, 0), concrete: mat('#b3aea6', .95, 0), ground: mat('#85786a', 1, 0),
+    string: mat('#f2efe4', .8, 0), concrete: mat('#b3aea6', .95, 0), ground: mat('#85786a', 1, 0),
     leaf: mat('#ffffff', .62, 0, { side: DoubleSide, vertexColors: true }), fruit: mat('#d5331f', .3, 0)
   };
   const add = (geo, m, at, parent = world, cast = true) => {
@@ -112,9 +112,54 @@ function start() {
   /* ---------- gutters on the ground, bags, drain ---------- */
   const T = [[93.46, 75.2], [93.46, 79.4], [85.4, 79.4], [84.5, 61.4], [82.6, 61.4], [81.7, 43.4], [79.7, 43.4], [78.6, 24.4], [67.8, 24.4], [66.1, 11.1], [64.3, 11.1], [62.8, 1.1], [53.4, 1.1], [44.7, 24.4], [32.9, 24.4], [24.3, 1.1], [15.7, 1.1], [6.9, 24.4]];
   add(alongY(outline(T.concat(T.slice().reverse().map(([x, z]) => [-x, z])), 2.2), LEN - 525 - FRONT, FRONT), M.pvc, rowsAt);
-  const B = [[-59, 25.6], [59, 25.6], [70.3, 30.3], [75, 41.6], [75, 159.6], [70.3, 170.9], [59, 175.6], [-59, 175.6], [-70.3, 170.9], [-75, 159.6], [-75, 41.6], [-70.3, 30.3]];
+  /* the vegetable coco bag: white film, printed logo, four square openings on top, one for each plant */
+  const BAG = 990, HOLES = STEMS.filter(t => t[2] > 4).map(t => t[0][1]), LOW_Z = 25.6;
+  const half = [[0, 0], [30, 0], [58, 1], [70, 6], [74, 16], [76, 45], [76.5, 80], [75.5, 118], [73, 137], [66, 146], [54, 149.5], [28, 150.5]];
+  const skin = new CatmullRomCurve3(half.concat([[0, 151]], half.slice(1).reverse().map(([x, z]) => [-x, z])).map(([x, z]) => V(x, 0, z + LOW_Z)), true, 'centripetal');
+  const ROUND = skin.getLength(), along = (() => {  /* distance round the bag, from the bottom seam, to a height on the right side */
+    const p = skin.getSpacedPoints(400); return z => { for (let i = 40; i < 200; i++) if (p[i].z >= z) return i / 400; return .5; };
+  })();
+  const bagGeo = (round, ys) => {
+    const ring = skin.getSpacedPoints(round), P = [], U = [], I = [], w = round + 1;
+    ys.forEach(([y, k], j) => ring.forEach((p, i) => { P.push(p.x * (.4 + k * .6), y, LOW_Z + (p.z - LOW_Z) * k); U.push(y / BAG, i / round); if (j && i) { const a = j * w + i; I.push(a, a - w - 1, a - 1, a, a - w, a - w - 1); } }));
+    [[0, 0, -9], [(ys.length - 1) * w, 1, 9]].forEach(([from, end, out]) => {  /* folded end */
+      const c = P.length / 3; P.push(0, end * BAG + out, 90); U.push(.5, .01);
+      for (let i = 0; i <= round; i++) { P.push(P[(from + i) * 3], P[(from + i) * 3 + 1], P[(from + i) * 3 + 2]); U.push(.5, .01); if (i) I.push(...(end ? [c, c + i + 1, c + i] : [c, c + i, c + i + 1])); }
+    });
+    const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(P), 3)); g.setAttribute('uv', new BufferAttribute(new Float32Array(U), 2)); g.setIndex(I); g.computeVertexNormals(); return g;
+  };
+  const print = document.createElement('canvas'); print.width = touch ? 1536 : 2560; print.height = Math.round(print.width * ROUND / BAG);
+  const film = new CanvasTexture(print); film.colorSpace = SRGBColorSpace; film.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const paintBag = logo => {
+    const c = print.getContext('2d'), k = print.width / BAG, H = print.height, at = v => H * (1 - v); let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    c.fillStyle = '#d5dadc'; c.fillRect(0, 0, print.width, H);
+    for (let i = 0; i < 190; i++) {  /* soft creases, denser towards the folded ends */
+      const e = rnd() ** 2.2 * .5, x = (rnd() < .5 ? e : 1 - e) * print.width, y = rnd() * H, l = (14 + rnd() * 60) * k, a = (rnd() - .5) * 1.6;
+      c.strokeStyle = rnd() < .5 ? 'rgba(110,120,128,.14)' : 'rgba(255,255,255,.4)'; c.lineWidth = (.8 + rnd() * 2.8) * k; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * l * .5, y + Math.sin(a) * l * .5 + (rnd() - .5) * 8 * k, x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
+    }
+    HOLES.forEach(y => {
+      const X = y * k, Y = at(.5), w = 47 * k, h = 52 * k, sq = m => { c.beginPath(); c.moveTo(X - w - m, Y - h - m * .7); c.lineTo(X + w + m * .8, Y - h - m); c.lineTo(X + w + m, Y + h + m * .8); c.lineTo(X - w - m * .8, Y + h + m); c.closePath(); };
+      c.fillStyle = 'rgba(90,98,104,.35)'; sq(4 * k); c.fill(); c.fillStyle = '#f4f5f5'; sq(2.2 * k); c.fill();  /* cut edge of the film */
+      c.save(); sq(0); c.clip(); c.fillStyle = '#4a2c1a'; c.fillRect(X - w * 1.2, Y - h * 1.2, w * 2.4, h * 2.4);
+      for (let i = 0; i < 1500; i++) {  /* coco fibre */
+        const x = X + (rnd() * 2 - 1) * w, z = Y + (rnd() * 2 - 1) * h, t = rnd() * 7, l = (2 + rnd() * 8) * k; c.strokeStyle = ['#6d4326', '#83542f', '#9c6a3e', '#38200f', '#5a361e'][rnd() * 5 | 0]; c.lineWidth = (.4 + rnd() * 1.1) * k;
+        c.beginPath(); c.moveTo(x, z); c.lineTo(x + Math.cos(t) * l, z + Math.sin(t) * l); c.stroke();
+      }
+      c.strokeStyle = 'rgba(20,10,4,.3)'; [14, 8, 4].forEach(q => { c.lineWidth = q * k; sq(0); c.stroke(); }); c.restore();
+    });
+    if (logo) [1, -1].forEach(side => {  /* upright from each side, above the gutter's rim */
+      const w = 132 * k, h = w * logo.height / logo.width, v = along(LOW_Z + 101);
+      for (let i = 0; i < 5; i++) { c.save(); c.translate((99 + i * 198) * k, at(side > 0 ? v : 1 - v)); if (side < 0) c.rotate(Math.PI); c.drawImage(logo, -w / 2, -h / 2, w, h); c.restore(); }
+    });
+    film.needsUpdate = true;
+  };
+  paintBag();
+  if (host.dataset.logo) { const i = new Image(); i.onload = () => { paintBag(i); draw(); }; i.src = host.dataset.logo; }
+  M.bag = new MeshStandardMaterial({ map: film, roughness: .48, metalness: 0 });
   const bagAt = (a, b) => { const r = []; for (let i = 0; i < ROWS; i++) for (let j = a; j < b; j++) r.push([rowX(i), FRONT + 105 + j * 1000, 0]); return r; };
-  add(alongY(new Shape(B.map(p => new Vector2(...p))), 990, 0), M.bag, bagAt(0, BAGS));
+  add(bagGeo(48, [[0, .84], [8, .93], [22, .98], [50, 1], [BAG / 2, 1], [BAG - 50, 1], [BAG - 22, .98], [BAG - 8, .93], [BAG, .84]]), M.bag, bagAt(0, 11));
+  add(bagGeo(20, [[0, .88], [24, 1], [BAG - 24, 1], [BAG, .88]]), M.bag, bagAt(11, BAGS));
   add(box(2 * SPAN - 520, 150, 4, 0, LEN - 535, 3), M.dark);
 
   /* ---------- plants ---------- */
@@ -154,7 +199,7 @@ function start() {
     all: { p: at(15000, -15000, 9200), t: at(300, 11000, 300), fit: 27 },
     rows: { p: at(1875, 1300, 1750), t: at(1875, 7500, 1620), fit: 0 },
     hang: { p: at(1650, 8420, 2700), t: at(2700, 9950, 3230), fit: 1.5 },
-    gutter: { p: at(1760, 1480, 830), t: at(900, 2720, 190), fit: 1.1 }
+    gutter: { p: at(1640, 1830, 700), t: at(930, 2860, 175), fit: 1 }
   };
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = !still.matches; controls.dampingFactor = .09; controls.maxPolarAngle = Math.PI * .52; controls.minDistance = .35; controls.maxDistance = 60; controls.enableZoom = false; controls.zoomSpeed = .8;
