@@ -4,7 +4,7 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Fog, Group, Mesh, InstancedMesh, Matrix4, Vector2, Vector3, Quaternion,
   BufferGeometry, BufferAttribute, BoxGeometry, CylinderGeometry, TorusGeometry, LatheGeometry, OctahedronGeometry, TubeGeometry,
   ExtrudeGeometry, ShapeGeometry, PlaneGeometry, CatmullRomCurve3, Shape, MeshStandardMaterial, HemisphereLight, DirectionalLight,
-  DoubleSide, PCFSoftShadowMap, ACESFilmicToneMapping
+  DoubleSide, PCFSoftShadowMap, ACESFilmicToneMapping, CanvasTexture, SRGBColorSpace
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -68,7 +68,7 @@ function start() {
   const mat = (color, rough, metal, extra) => new MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...extra });
   const M = {
     steel: mat('#b9c1c5', .42, .12), dark: mat('#959ea3', .45, .12), chain: mat('#b3bbbf', .4, .1), pvc: mat('#f4f4ef', .5, 0, { side: DoubleSide }),
-    clamp: mat('#b9b8b1', .4, .12), bag: mat('#dfe2e4', .75, 0), concrete: mat('#a9a59d', .95, 0), ground: mat('#85786a', 1, 0),
+    clamp: mat('#b9b8b1', .4, .12), concrete: mat('#a9a59d', .95, 0), ground: mat('#85786a', 1, 0),
     leaf: mat('#ffffff', .62, 0, { side: DoubleSide, vertexColors: true }), berry: mat('#d11f2d', .32, 0)
   };
   const add = (geo, m, at, parent = world, cast = true) => {
@@ -137,7 +137,53 @@ function start() {
   });
 
   /* ---------- bags and plants ---------- */
-  const B = [[-50, -48], [50, -48], [56, -27], [61, -21], [63.5, 0], [60, 26], [34, 46], [-34, 46], [-60, 26], [-63.5, 0], [-61, -21], [-56, -27]];
+  /* the strawberry coco bag: white film, printed logo, 6 + 5 round holes staggered along its two edges, one for each plant */
+  const HOLES = TRUSSES.map(t => [Math.sign(t[0][0]), t[0][1]]), BAG = 990;
+  const skin = new CatmullRomCurve3([[0, -48], [30, -48], [50, -46], [56, -27], [61, -21], [63.5, 0], [60, 25], [49, 38], [33, 45.5], [16, 48.5], [0, 49.5]].concat(
+    [[16, 48.5], [33, 45.5], [49, 38], [60, 25], [63.5, 0], [61, -21], [56, -27], [50, -46], [30, -48]].map(([x, z]) => [-x, z])).map(([x, z]) => V(x, 0, z)), true, 'centripetal');
+  const ROUND = skin.getLength(), along = (() => {  /* distance round the bag, from the bottom seam, to a height on the right side */
+    const p = skin.getSpacedPoints(400); return z => { for (let i = 20; i < 200; i++) if (p[i].z >= z && p[i].x > 20) return i / 400; return .5; };
+  })();
+  const bagGeo = (round, ys) => {
+    const ring = skin.getSpacedPoints(round), P = [], U = [], I = [], w = round + 1;
+    ys.forEach(([y, k], j) => ring.forEach((p, i) => { P.push(p.x * (.5 + k / 2), 5 + y, (p.z + 48) * k - 48 + (1 - k) * 30); U.push(y / BAG, i / round); if (j && i) { const a = j * w + i; I.push(a, a - w - 1, a - 1, a, a - w, a - w - 1); } }));
+    [[0, 0, -7], [(ys.length - 1) * w, 1, 7]].forEach(([from, end, out]) => {  /* folded end */
+      const c = P.length / 3; P.push(0, 5 + end * BAG + out, 0); U.push(.5, .01);
+      for (let i = 0; i <= round; i++) { P.push(P[(from + i) * 3], P[(from + i) * 3 + 1], P[(from + i) * 3 + 2]); U.push(.5, .01); if (i) I.push(...(end ? [c, c + i + 1, c + i] : [c, c + i, c + i + 1])); }
+    });
+    const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(P), 3)); g.setAttribute('uv', new BufferAttribute(new Float32Array(U), 2)); g.setIndex(I); g.computeVertexNormals(); return g;
+  };
+  const print = document.createElement('canvas'); print.width = touch ? 2048 : 3072; print.height = Math.round(print.width * ROUND / BAG);
+  const film = new CanvasTexture(print); film.colorSpace = SRGBColorSpace; film.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+  const paintBag = logo => {
+    const c = print.getContext('2d'), k = print.width / BAG, H = print.height, at = v => H * (1 - v); let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    c.fillStyle = '#d5dadc'; c.fillRect(0, 0, print.width, H);
+    for (let i = 0; i < 150; i++) {  /* soft creases, denser towards the folded ends */
+      const e = rnd() ** 2.2 * .5, x = (rnd() < .5 ? e : 1 - e) * print.width, y = rnd() * H, l = (12 + rnd() * 46) * k, a = (rnd() - .5) * 1.6;
+      c.strokeStyle = rnd() < .5 ? 'rgba(120,130,138,.13)' : 'rgba(255,255,255,.4)'; c.lineWidth = (.8 + rnd() * 2.4) * k; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x + Math.cos(a) * l * .5, y + Math.sin(a) * l * .5 + (rnd() - .5) * 8 * k, x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke();
+    }
+    const edge = along(37);
+    HOLES.forEach(([side, y]) => {
+      const X = Math.min(BAG - 27, Math.max(27, y - 5)) * k, Y = at(side > 0 ? edge : 1 - edge), R = 21 * k;
+      const blob = (r, n = 14) => { c.beginPath(); for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, q = r * (1 + .035 * Math.sin(a * 3 + y) + .02 * Math.sin(a * 5)); c.lineTo(X + Math.cos(a) * q, Y + Math.sin(a) * q); } c.closePath(); };
+      c.fillStyle = 'rgba(90,98,104,.35)'; blob(R + 3.2 * k, 40); c.fill(); c.fillStyle = '#f7f8f8'; blob(R + 1.8 * k, 40); c.fill();  /* cut edge of the film */
+      c.save(); blob(R, 40); c.clip(); c.fillStyle = '#4a2c1a'; c.fillRect(X - R * 1.2, Y - R * 1.2, R * 2.4, R * 2.4);
+      for (let i = 0; i < 420; i++) {  /* coco fibre */
+        const a = rnd() * 7, d = Math.sqrt(rnd()) * R, t = rnd() * 7, l = (1.5 + rnd() * 6) * k; c.strokeStyle = ['#6d4326', '#83542f', '#9c6a3e', '#38200f', '#5a361e'][rnd() * 5 | 0]; c.lineWidth = (.35 + rnd() * .9) * k;
+        c.beginPath(); c.moveTo(X + Math.cos(a) * d, Y + Math.sin(a) * d); c.lineTo(X + Math.cos(a) * d + Math.cos(t) * l, Y + Math.sin(a) * d + Math.sin(t) * l); c.stroke();
+      }
+      const g = c.createRadialGradient(X, Y, R * .55, X, Y, R); g.addColorStop(0, 'rgba(20,10,4,0)'); g.addColorStop(1, 'rgba(20,10,4,.62)'); c.fillStyle = g; c.fillRect(X - R * 1.2, Y - R * 1.2, R * 2.4, R * 2.4); c.restore();
+    });
+    if (logo) [1, -1].forEach(side => {  /* one logo between every two holes, upright from each side */
+      const ys = HOLES.filter(h => h[0] === side).map(h => h[1] - 5).sort((a, b) => a - b), w = 92 * k, h = w * logo.height / logo.width, v = along(14);
+      ys.slice(1).forEach((y, i) => { c.save(); c.translate((y + ys[i]) / 2 * k, at(side > 0 ? v : 1 - v)); if (side < 0) c.rotate(Math.PI); c.drawImage(logo, -w / 2, -h / 2, w, h); c.restore(); });
+    });
+    film.needsUpdate = true;
+  };
+  paintBag();
+  if (host.dataset.logo) { const i = new Image(); i.onload = () => { paintBag(i); draw(); }; i.src = host.dataset.logo; }
+  M.bag = new MeshStandardMaterial({ map: film, roughness: .48, metalness: 0 });
   
   const BLADE = [[3, 0], [3, 44], [25, 40], [37, 56], [29, 76], [14, 78], [11, 100], [0, 110], [-11, 100], [-14, 78], [-29, 76], [-37, 56], [-25, 40], [-3, 44], [-3, 0]];
   const LOW = [[3, 0], [34, 54], [0, 110], [-34, 54], [-3, 0]];
@@ -148,19 +194,20 @@ function start() {
       const z = V(f[3], f[4], f[5]), x = V(f[6], f[7], f[8]), y = z.clone().cross(x);
       parts.push(paint(flat.clone().applyMatrix4(new Matrix4().makeBasis(x, y, z).setPosition(f[0], f[1], f[2])), c.setHSL(.29 + rnd(i) * .035, .52, .17 + rnd(i + 99) * .08)));
     });
+    if (full) HOLES.forEach(([side, y]) => parts.push(paint(plain(rod(V(side * 33, y, 40), V(side * 25, y, 60), 5.5, 6)), c.setHSL(.2, .35, .26))));  /* crown, out of its hole */
     if (full) TRUSSES.forEach(t => { for (let i = 1; i < t.length; i++) parts.push(paint(plain(rod(V(...t[i - 1]), V(...t[i]), 1.5, 4)), c.setHSL(.25, .4, .38))); });
     return mergeGeometries(parts);
   };
   const berries = full => mergeGeometries(BERRIES.map(p => (full
     ? new LatheGeometry([[0, 39], [5, 36], [12, 26], [15, 12], [10, 2], [0, 0]].reverse().map(q => new Vector2(...q)), 9).rotateX(-Math.PI / 2).scale(1, 1, 1)
     : new OctahedronGeometry(15, 0).scale(1, 1, 1.4).translate(0, 0, -18)).translate(...p)).map(plain));
-  const G = { gutter: alongY(outline(profile, 2.2), LEN + 120, -60), bag: alongY(new Shape(B.map(p => new Vector2(...p))), 990, 5), leaf: metre(BLADE, true), leafFar: metre(LOW, false), berry: berries(true), berryFar: berries(false) };
+  const G = { gutter: alongY(outline(profile, 2.2), LEN + 120, -60), bag: bagGeo(44, [[0, .8], [7, .9], [18, .97], [40, 1], [BAG / 4, 1], [BAG / 2, 1], [BAG * .75, 1], [BAG - 40, 1], [BAG - 18, .97], [BAG - 7, .9], [BAG, .8]]), bagFar: bagGeo(16, [[0, .85], [20, 1], [BAG - 20, 1], [BAG, .85]]), leaf: metre(BLADE, true), leafFar: metre(LOW, false), berry: berries(true), berryFar: berries(false) };
   const grow = (group, xs, z) => {  /* gutters at these x, rim at height z, full of bags and plants */
     const near = 12, green = new Group(); group.add(green); plants.push(green);
     const cells = (a, b) => { const r = []; xs.forEach((x, i) => { for (let j = a; j < b; j++) { const m = new Matrix4(); /* turn every other metre so the planting does not repeat */
       if ((i + j) % 2) m.makeRotationZ(Math.PI).setPosition(x, (j + 1) * 1000, z); else m.makeTranslation(x, j * 1000, z); r.push(m); } }); return r; };
     add(G.gutter, M.pvc, xs.map(x => [x, 0, z]), group);
-    add(G.bag, M.bag, each(xs.length, 36, (i, j) => [xs[i], j * 1000, z]), group);
+    add(G.bag, M.bag, cells(0, near), group); add(G.bagFar, M.bag, cells(near, 36), group);
     add(G.leaf, M.leaf, cells(0, near), green).receiveShadow = false; add(G.berry, M.berry, cells(0, near), green, false);
     add(G.leafFar, M.leaf, cells(near, 36), green).receiveShadow = false; add(G.berryFar, M.berry, cells(near, 36), green, false);
   };
@@ -210,12 +257,12 @@ function start() {
     all: ALL,
     rows: { p: at(aisle, 260, 1960), t: at(aisle, 5200, 1700), fit: 0 },
     hang: { p: at(6350, 4950, 2420), t: at(4318, 4480, 2130), fit: 1.9 },
-    gutter: { p: at(rowX(7) + 540, -640, 1880), t: at(rowX(7), 130, 1600), fit: .8 }
+    gutter: { p: at(rowX(7) + 430, -400, 1860), t: at(rowX(7) + 10, 170, 1610), fit: .62 }
   }, stand: {
     all: ALL,
     rows: { p: at(0, 100, 1560), t: at(0, 5200, 980), fit: 0 },
     hang: { p: at(330, -470, 560), t: at(750, 757, 730), fit: .75 },
-    gutter: { p: at(20, -760, 1290), t: at(standX(3) - OFF + 60, 120, 900), fit: .95 }
+    gutter: { p: at(120, -430, 1230), t: at(standX(3) - OFF + 20, 170, 930), fit: .75 }
   } };
   let type = 'hang', VIEWS = SETS.hang;
   const controls = new OrbitControls(camera, canvas);
