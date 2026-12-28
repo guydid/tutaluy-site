@@ -34,6 +34,8 @@
 .sim-info h2{font-size:clamp(2.6rem,5.6vw,4.4rem)}
 .sim-info .chips{margin-top:18px}
 .sim-info .chips span{font-size:.95rem}
+.sim-more{margin-top:18px;font-weight:500}
+.sim-more a{display:inline-block;padding:.35em 0;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:.25em}
 .sim-note{color:var(--ink-2);font-size:.92rem;margin-top:18px}
 /* hanging / standing switch; the texts that differ are both in the page and the chosen one shows */
 .sim-types{display:flex;margin-bottom:18px}
