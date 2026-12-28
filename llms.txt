@@ -13,6 +13,7 @@
 - [How many strawberry plants per metre and per dunam](https://tutaluy.com/en/guides/plants-per-dunam.html): How many strawberry plants you need per metre of gutter and per 1,000 m², by system and gutter spacing. Tables, formula and worked example.
 - [Coco or perlite: which substrate to choose](https://tutaluy.com/en/guides/coco-or-perlite.html): Coco coir or perlite for strawberries and vegetables: water holding, nutrition, irrigation and reuse compared, and when to choose each.
 - [Calcium buffering of coco bags, step by step](https://tutaluy.com/en/guides/calcium-buffering.html): How to buffer coco grow bags with calcium before planting strawberries: calcium nitrate dose, water volume, pulses, rinsing and testing.
+- [Neopestalotiopsis in strawberry: diagnosis and control](https://tutaluy.com/en/guides/neopestalotiopsis-strawberry.html): Neopestalotiopsis (Neo) in strawberry: how to recognise it, what to do when you find a sick plant, which fungicides worked in trials and what Israel allows.
 
 ## Products (English)
 
@@ -29,6 +30,7 @@
 - [כמה שתילי תות למטר ולדונם](https://tutaluy.com/guides/plants-per-dunam.html): כמה שתילי תות צריך למטר תעלה ולדונם, לפי המרחק בין התעלות. טבלה, נוסחה ודוגמה לחישוב.
 - [קוקוס או פרלייט: איזה מצע לבחור](https://tutaluy.com/guides/coco-or-perlite.html): קוקוס או פרלייט לתות ולירקות: השוואה של אגירת מים, הזנה, השקיה ושימוש חוזר, ומתי לבחור בכל אחד.
 - [הטענת סידן בשקי קוקוס, שלב אחר שלב](https://tutaluy.com/guides/calcium-buffering.html): איך מטעינים סידן בשקי קוקוס לפני שתילת תות: מינון חנקת סידן, כמות מים, פולסים, שטיפה ובדיקה, עם מחשבון.
+- [מחלת הניאו בתות שדה: זיהוי, טיפול וחומרי הדברה](https://tutaluy.com/guides/neopestalotiopsis-strawberry.html): מחלת הניאו (ניאופסטלוטיופסיס) בתות שדה: איך מזהים, מה עושים כשמוצאים צמח חולה, אילו חומרי הדברה מותרים בישראל ומה עבד בעולם.
 
 ## Products (עברית)
 
