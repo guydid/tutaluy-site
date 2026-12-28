@@ -46,3 +46,9 @@
 .sim[data-type=stand]~.sim-info .chips.t-stand{display:flex}
 @media(max-width:600px){.sim-types div{display:flex;width:100%}.sim-types button{flex:1;padding:0 .5em}}
 @media(prefers-reduced-motion:reduce){.sim-stage canvas{transition:none}}
+/* crop pages: one page per crop */
+.sim-crops{display:flex;gap:28px;margin-top:20px}
+.sim-crops a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;font-size:1.15rem;font-weight:500;color:var(--ink-2);text-decoration:none;border-bottom:2px solid transparent}
+.sim-crops a[aria-current]{color:var(--ink);border-color:var(--coral)}
+@media(hover:hover) and (pointer:fine){.sim-crops a:hover{color:var(--ink)}}
+@media(max-width:600px){.sim-crops{gap:20px}.sim-crops a{font-size:1.05rem}}
