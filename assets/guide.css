@@ -33,3 +33,8 @@ tbody th{font-weight:600}
 .glinks{border-top:1px solid var(--line);padding:32px 0}
 .glinks .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center}
 .glinks a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:.3em}
+/* knowledge page: articles grouped by topic */
+.topic{margin-top:clamp(44px,6vw,72px)}
+.topic h2{font-size:clamp(2.1rem,4.4vw,3rem)}
+.topic .gcards{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));margin-top:20px}
+.topic .gcards p{color:var(--ink-2);font-size:.95rem;margin-top:4px}
