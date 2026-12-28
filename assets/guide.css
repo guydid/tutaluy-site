@@ -19,6 +19,7 @@
 .guide ol li::marker{color:var(--coral);font-weight:600}
 .srcs ul{margin:16px 0 0;padding-inline-start:1.2em;display:grid;gap:8px;font-size:.95rem;overflow-wrap:anywhere}
 .tw{overflow-x:auto;margin-top:20px}
+.tw.wide table{min-width:680px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 caption{text-align:start;color:var(--ink-2);font-size:.9rem;padding-bottom:10px}
 th,td{text-align:start;padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
