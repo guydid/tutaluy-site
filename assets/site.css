@@ -305,4 +305,6 @@ footer .nlink img{height:15px;opacity:.9}
 @media(max-width:860px){.lightbox{max-width:min(440px,calc((100svh - 230px) * .79))}}
 /* narrow desktops: longer English labels stay on one line */
 header nav a{white-space:nowrap}
-@media(min-width:901px) and (max-width:1100px){[dir=ltr] header .bar{gap:18px}[dir=ltr] header nav{gap:16px;font-size:.92rem}}
+.brand{flex:none}
+@media(min-width:901px) and (max-width:1100px){header .bar{gap:18px}header nav{gap:16px;font-size:.92rem}}
+@media(min-width:901px) and (max-width:980px){[dir=ltr] header .bar{gap:10px}[dir=ltr] header nav{gap:12px;font-size:.86rem}}
