@@ -151,32 +151,31 @@ function start() {
   add(merge([rod(V(6.25, -748, BAR + 1), V(6.25, 748, BAR + 1), 2, 8), ...[-756, 756].map(y => new TorusGeometry(8, 2, 6, 16).translate(6.25, y, BAR + 1))]),
     M.steel, each(ROWS, 12, (i, k) => [rowX(i), k * BAY + 1500, TZ]), hanging);
 
-  /* the hook: 150 mm tall, 12 mm rod; then the link in its eye, and the height where the V's legs hang */
-  const HT = BEAM + 39.6, HL = HT - 138, LINKZ = HL - 13.7, WIRE = LINKZ - 23;
-  const hookLine = [[29.6, BEAM - 36], [29.6, HT], [-29.6, HT], [-29.6, BEAM - 43], [18, BEAM - 54], [18, HL], [-18, HL], [-18, BEAM - 54.4]].map(([y, z]) => V(0, y, z));
-  const hook = (seg, n) => merge([new TubeGeometry(new Path(bent(hookLine, 17)), seg, 6, n), ...[hookLine[0], hookLine[7]].map(p => new SphereGeometry(6, n, 6).scale(1, 1, .35).translate(p.x, p.y, p.z))]);
+  /* the hook: 8 mm rod; the end link of each leg of the V sits straight on the rod, in the bends of the lower eye */
+  const ROD = 4, HT = BEAM + 37.6, HL = HT - 138;
+  const hookLine = [[27.6, BEAM - 36], [27.6, HT], [-27.6, HT], [-27.6, BEAM - 43], [18, BEAM - 54], [18, HL], [-18, HL], [-18, BEAM - 54.4]].map(([y, z]) => V(0, y, z));
+  const hook = (seg, n) => merge([new TubeGeometry(new Path(bent(hookLine, 17)), seg, ROD, n), ...[hookLine[0], hookLine[7]].map(p => new SphereGeometry(ROD, n, 6).scale(1, 1, .35).translate(p.x, p.y, p.z))]);
   /* the last beam is pulled from the other side, so its hooks are turned round */
   const hookAt = list => grid(ALL_ROWS, list, (i, k) => (k === ARCHES - 1 ? new Matrix4().makeRotationZ(Math.PI) : new Matrix4()).setPosition(rowX(i), k * BAY, 0));
-  const ring = (seg, n) => merge([oval(10, 23, 3, seg, n).rotateX(Math.PI / 2).translate(0, 0, LINKZ), rod(V(10, 0, LINKZ - 9), V(10, 0, LINKZ + 2), 6.2, 6)]);
-  [[span(0, NEAR), 72, 12, 36, 8], [span(NEAR, ARCHES), 30, 5, 12, 4]].forEach(([list, a, b, c, d]) => {
-    add(hook(a, b), M.hook, hookAt(list), hanging); add(ring(c, d), M.chain, grid(ALL_ROWS, list, (i, k) => [rowX(i), k * BAY, 0]), hanging);
-  });
+  [[span(0, NEAR), 72, 12], [span(NEAR, ARCHES), 30, 5]].forEach(([list, a, b]) => add(hook(a, b), M.hook, hookAt(list), hanging));
 
   /* chain sizes: a light and a fine link, pitch, and the strips that stand in for the middle; the V is 4 mm DIN 766 (16 x 13.7) */
   const V4 = [oval(4.85, 10, 2.1, 8, 3), oval(4.85, 10, 2, 18, 6), 16, [11, 4]], THIN = [oval(3, 7, 1.1, 8, 3), oval(3, 7, 1, 18, 5), 12.1, [6.5, 2]];
-  const QUICK = oval(6.2, 15.7, 1.75, 20, 6), LAST = oval(4.5, 12, 1, 18, 5), FAR = oval(6.2, 15.7, 1.9, 8, 3), Q = Math.PI / 2;
-  const chain = ([light, fine, pitch, flat], a, b, from, to, ends, first, extra) => {  /* links between two distances from a, every other one turned; ends: links drawn at each end, 0 for all; extra: [link, distance, turn] */
+  const QUICK = oval(6.2, 15.7, 1.75, 20, 6), LAST = oval(4.5, 12, 1, 18, 5), FAR = oval(6.2, 15.7, 1.9, 8, 3), END = oval(7.5, 20, 2.5, 24, 8), ENDFAR = oval(7.5, 20, 2.7, 8, 3), Q = Math.PI / 2;
+  const chain = ([light, fine, pitch, flat], a, b, from, to, ends, first, extra, odd = 1) => {  /* links between two distances from a, every other one turned; ends: links drawn at each end, 0 for all; extra: [link, distance, turn] */
     const dir = b.clone().sub(a).normalize(), q = new Quaternion().setFromUnitVectors(UP, dir), out = [], at = d => a.clone().addScaledVector(dir, d);
     const put = (g, d, turn) => { const p = at(d); out.push(g.clone().rotateY(turn).applyQuaternion(q).translate(p.x, p.y, p.z)); };
     extra.forEach(e => put(...e));
-    let n = Math.round((to - from) / pitch); if (n % 2 === 0) n++; const step = (to - from) / n;
+    let n = Math.round((to - from) / pitch); if (n % 2 !== odd) n++; const step = (to - from) / n;
     for (let i = 0; i <= n; i++) if (!ends || i < ends || i > n - ends) put(ends ? light : fine, from + i * step, (i + first) % 2 ? Q : 0);
     return merge(ends ? out.concat(strip(at(from + (ends - .6) * step), at(to - (ends - .6) * step), ...flat)) : out);
   };
-  const legs = ends => {  /* one leg of the V, from the link in the hook to the end of the rod */
-    const a = V(2.4, 0, WIRE), b = V(0, SPREAD / 2, TZ + BAR - 4), n = a.distanceTo(b);
+  const legs = ends => {  /* one leg of the V, from the hook to the end of the rod */
+    const b = V(0, SPREAD / 2, TZ + BAR - 4), c = V(0, 1, HL + 17), a = c.clone(); /* c: centre of the eye's bend */
+    for (let i = 0; i < 6; i++) a.copy(c).addScaledVector(b.clone().sub(a).normalize(), 17);
+    const n = a.distanceTo(b);
     const q = ends === 2 ? FAR : QUICK;
-    return chain(V4, a, b, 33, n - 33, ends, 0, [[q, 11, Q], [q, n - 11, 0]]);
+    return chain(V4, a, b, 39, n - 33, ends, 1, [[ends === 2 ? ENDFAR : END, 16 - 2.5, 0], [q, n - 11, 0]], 0);
   };
   const DROP = BAR - 4 - HOLE, drops = ends => chain(THIN, V(0, 0, BAR - 4), V(0, 0, HOLE), 3.5, DROP - 25.5, ends, 1, [[ends === 2 ? FAR : LAST, DROP - 8.4, Q]]);
   [[0, closeRows, 1, 3], [6, farRows, 1, 3], [6, ALL_ROWS, 0, 1], [2, ALL_ROWS, 3, 12]].forEach(([ends, rows, k0, k1]) => {
