@@ -2,7 +2,7 @@
    "תעלות תות תלויות על קשת" and "תעלות תות על מתקן עומד" (mm, z up, y along the tunnel). Build: npm run build -> assets/sim.js */
 import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Fog, Group, Mesh, InstancedMesh, Matrix4, Vector2, Vector3, Quaternion,
-  BufferGeometry, BufferAttribute, BoxGeometry, CylinderGeometry, TorusGeometry, LatheGeometry, OctahedronGeometry, TubeGeometry,
+  BufferGeometry, BufferAttribute, Curve, BoxGeometry, CylinderGeometry, TorusGeometry, LatheGeometry, OctahedronGeometry, SphereGeometry, TubeGeometry,
   ExtrudeGeometry, ShapeGeometry, PlaneGeometry, CatmullRomCurve3, Shape, MeshStandardMaterial, HemisphereLight, DirectionalLight,
   DoubleSide, PCFSoftShadowMap, ACESFilmicToneMapping, CanvasTexture, SRGBColorSpace
 } from 'three';
@@ -32,7 +32,7 @@ function start() {
   const hanging = new Group(); world.add(hanging); let standing = null; const plants = [];
 
   /* ---------- dimensions ---------- */
-  const PITCH = 664.33, ROWS = 14, BAY = 3000, ARCHES = 13, LEN = 36000, HALF = 5000, WALL = 2200, RIDGE = 4500, TZ = 1600, BAR = 400, SPREAD = 1500, BEAM = 2150;
+  const PITCH = 664.33, ROWS = 14, BAY = 3000, ARCHES = 13, LEN = 36000, HALF = 5000, WALL = 2200, RIDGE = 4500, TZ = 1600, BAR = 400, SPREAD = 1500, BEAM = 2750;
   const rad = d => d * Math.PI / 180, rowX = i => (i - (ROWS - 1) / 2) * PITCH;
   const sP = Math.sin(rad(8)), cP = Math.cos(rad(8)), sT = Math.sin(rad(32)), cT = Math.cos(rad(32));
   const a1 = 1 - sT, a2 = sT - sP, b1 = cT, b2 = cP - cT, rise = RIDGE - WALL;
@@ -68,7 +68,7 @@ function start() {
   const mat = (color, rough, metal, extra) => new MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...extra });
   const M = {
     steel: mat('#b9c1c5', .42, .12), dark: mat('#959ea3', .45, .12), chain: mat('#b3bbbf', .4, .1), pvc: mat('#f4f4ef', .5, 0, { side: DoubleSide }),
-    clamp: mat('#b9b8b1', .4, .12), concrete: mat('#a9a59d', .95, 0), ground: mat('#85786a', 1, 0),
+    clamp: mat('#b9b8b1', .4, .12), strap: mat('#8f9799', .42, .15), hook: mat('#eef0ef', .32, .05), bolt: mat('#e3e7e9', .3, .2), concrete: mat('#a9a59d', .95, 0), ground: mat('#85786a', 1, 0),
     leaf: mat('#ffffff', .62, 0, { side: DoubleSide, vertexColors: true }), berry: mat('#d11f2d', .32, 0)
   };
   const add = (geo, m, at, parent = world, cast = true) => {
@@ -88,26 +88,26 @@ function start() {
   const half = new TubeGeometry(new CatmullRomCurve3(right, false, 'centripetal'), 48, 30, 10);
   const mirror = g => g.clone().rotateZ(Math.PI);
   const pair = g => [g, mirror(g)];
-  const tie = x => { const z = archZ(x); return [rod(V(x, 0, BEAM + 30), V(x, 0, z - 30), 16), box(110, 40, 5, x, 0, BEAM + 33)]; };
-  const strut = (bx, ax, f) => { const z = archZ(ax); return [rod(V(bx, 47 * f, BEAM), V(ax, 47 * f, z), 16), rod(V(bx, 20 * f, BEAM), V(bx, 70 * f, BEAM), 6, 6), rod(V(ax, 30 * f, z), V(ax, 70 * f, z), 6, 6)]; };
-  add(merge([...pair(half), box(2 * HALF - 66, 40, 60, 0, 0, BEAM),
-    ...[...tie(PITCH * 2), ...tie(PITCH * 5)].flatMap(pair)]), M.steel, archAt);
-  add(merge([...strut(PITCH * 5, PITCH * 2 + 95, 1), ...strut(PITCH * 5, 4500, -1)].flatMap(pair)), M.steel, archAt, hanging);
   const sl = Math.tan(rad(8)) * 160;
   const band = x => { const s = (x - cx) / r2, d = V(Math.sqrt(1 - s * s), 0, -s).multiplyScalar(23), c = V(x, 0, archZ(x)); return rod(c.clone().sub(d), c.clone().add(d), 36.5, 14); };
-  const eyeZ = x => archZ(x) - 33.5 / Math.sqrt(1 - ((x - cx) / r2) ** 2) - 34;
-  const tongue = x => { const u = eyeZ(x) + 34, s = new Shape([[-14, u + 4], [14, u + 4], [64, u - 24], [64, u - 47], [-64, u - 47], [-64, u - 24]].map(p => new Vector2(...p)));
-    [-48, 48].forEach(y => { const h = new Shape(); h.absarc(y, u - 34, 5, 0, 7); s.holes.push(h); });
-    return new ExtrudeGeometry(s, { depth: 5, bevelEnabled: false, curveSegments: 6 }).translate(0, 0, -2.5).rotateX(Math.PI / 2).rotateZ(Math.PI / 2).translate(x, 0, 0); };
-  const eyes = Array.from({ length: ROWS / 2 }, (_, i) => PITCH * (i + .5));
-  add(merge([rod(V(-160, 0, RIDGE - sl), V(0, 0, RIDGE), 36.5, 12), rod(V(0, 0, RIDGE), V(160, 0, RIDGE - sl), 36.5, 12),
-    ...[rod(V(HALF, 0, BEAM - 27), V(HALF, 0, BEAM + 27), 36, 14), box(150, 6, 54, HALF - 95, 23.5, BEAM), box(150, 6, 54, HALF - 95, -23.5, BEAM),
-      band(PITCH * 2), band(PITCH * 5)].flatMap(pair)]), M.dark, archAt);
-  add(merge(eyes.flatMap(x => [band(x), tongue(x)]).flatMap(pair)), M.dark, archAt, hanging);
+  add(merge(pair(half)), M.steel, archAt);
+  add(merge([rod(V(-160, 0, RIDGE - sl), V(0, 0, RIDGE), 36.5, 12), rod(V(0, 0, RIDGE), V(160, 0, RIDGE - sl), 36.5, 12)]), M.dark, archAt);
+  /* the 60 x 40 cross beam: clamped to the shoulders, tied up to the arch, two posts under it at each gable.
+     The hanging version carries the crop from this beam, so there it sits higher */
+  const crossBeam = (parent, z, tiesAt, once = []) => {
+    const t = Math.acos(Math.max(0, (z - WALL) / r1)), ax = z > WALL ? HALF - r1 + r1 * Math.sin(t) : HALF, end = ax - 94;
+    const tie = x => { const top = archZ(x); return [rod(V(x, 0, z + 30), V(x, 0, top - 30), 16), box(110, 40, 5, x, 0, z + 33)]; };
+    const grip = V(-Math.cos(t), 0, Math.sin(t)).multiplyScalar(27), c = V(ax, 0, z);
+    add(merge([box(2 * end, 40, 60, 0, 0, z), ...tiesAt.flatMap(tie).flatMap(pair), ...once.flatMap(tie)]), M.steel, archAt, parent);
+    add(merge([...[rod(c.clone().sub(grip), c.clone().add(grip), 36, 14), ...[23.5, -23.5].map(y => box(160, 6, 54, ax - 110, y, z)),
+      ...[118, 168].map(d => rod(V(ax - d, -34, z), V(ax - d, 34, z), 8.5, 6)), ...tiesAt.map(band)].flatMap(pair), ...once.map(band)]), M.dark, archAt, parent);
+    const post = (x, y) => rod(V(x, y, 0), V(x, y, z - 30), 30, 12);
+    add(merge([1, -1].flatMap(s => [post(s * PITCH * 2, 0), post(s * PITCH * 2, LEN)])), M.steel, null, parent);
+  };
   const sx = cx + (r2 - 51) * sT, sz = cz + (r2 - 51) * cT;
-  const post = (x, y) => rod(V(x, y, 0), V(x, y, BEAM - 30), 30, 12), brace = (x, y, s) => rod(V(x, y, 250), V(x, y + s * BAY, 2000), 16);
+  const brace = (x, y, s) => rod(V(x, y, 250), V(x, y + s * BAY, 2000), 16);
   add(merge([[0, RIDGE - 54], [sx, sz], [-sx, sz]].map(([x, z]) => rod(V(x, -50, z), V(x, LEN + 50, z), 16))
-    .concat([1, -1].flatMap(s => [post(s * PITCH * 2, 0), post(s * PITCH * 2, LEN), brace(s * 4953, 0, 1), brace(s * 4953, LEN, -1)]))), M.steel);
+    .concat([1, -1].flatMap(s => [brace(s * 4953, 0, 1), brace(s * 4953, LEN, -1)]))), M.steel);
   add(new CylinderGeometry(150, 150, 60, 24).rotateX(Math.PI / 2).translate(0, 0, 30), M.concrete, archAt.flatMap(p => [[HALF, p[1], 0], [-HALF, p[1], 0]]));
 
   /* ---------- gutters, clamps, rods, chains ---------- */
@@ -115,26 +115,81 @@ function start() {
   const profile = T.concat(T.slice().reverse().map(([x, z]) => [-x, z]));
   /* rotateX(90deg) sends the shape's y to z and the extrusion to -y */
   
-  const w = 84.17, S = [[2.4, 150], [2.4, 125], [w, 53], [w, -58], [45.6, -58], [45.6, -92]];
-  const clampAt = each(ROWS, 24, (i, k) => [rowX(i), Math.floor(k / 2) * BAY + (k % 2 ? 2250 : 750), TZ]);
-  add(alongY(outline(S.concat(S.slice().reverse().map(([x, z]) => [-x, z])), 2.8), 25, -12.5), M.clamp, clampAt, hanging);
-  add(merge([rod(V(0, -759, BAR), V(0, 759, BAR), 2, 6), ...[-759, 759].flatMap(y => [rod(V(0, y, BAR), V(16, y, BAR), 2, 6), rod(V(16, y, BAR), V(16, y, BAR - 14), 2, 6)])]),
-    M.steel, each(ROWS, 12, (i, k) => [rowX(i), k * BAY + 1500, TZ]), hanging);
-  const LINK = new TorusGeometry(3.6, 1.2, 4, 8).scale(1, 1.7, 1), QUICK = new TorusGeometry(6.2, 1.8, 5, 12).scale(1, 2.2, 1);
-  const chain = (a, b) => {
-    const dir = b.clone().sub(a).normalize(), q = new Quaternion().setFromUnitVectors(UP, dir), out = [];
-    const put = (g, p, turn) => out.push(g.clone().rotateY(turn).applyQuaternion(q).translate(p.x, p.y, p.z));
-    const at = d => a.clone().addScaledVector(dir, d), n = a.distanceTo(b);
-    put(QUICK, at(10), 0); put(QUICK, at(n - 10), 0);
-    for (let j = 0; j < 6; j++) { put(LINK, at(29 + j * 12.2), j % 2 ? 0 : Math.PI / 2); put(LINK, at(n - 29 - j * 12.2), j % 2 ? 0 : Math.PI / 2); }
-    return out.concat(strip(at(98), at(n - 98)));
+  /* Each row hangs from every beam: an S hook over the beam, a link in its closed eye, a V of chain, a rod between
+     neighbouring Vs, and a short chain down to an M5 bolt between the ears of the gutter clamp.
+     Rounded parts and whole chains are drawn where the close views look; further away a lighter version stands in. */
+  const NEAR = 4, CLOSE = 3;  /* bays with rounded parts; rows, from the right wall, with every chain link */
+  const bent = (pts, rad) => {  /* centre line with rounded corners */
+    const out = [pts[0]];
+    for (let i = 1; i < pts.length - 1; i++) {
+      const c = pts[i], a = pts[i - 1].clone().sub(c), b = pts[i + 1].clone().sub(c), la = a.length(), lb = b.length(); a.normalize(); b.normalize();
+      const h = a.angleTo(b) / 2, d = Math.min(rad / Math.tan(h), la * .499, lb * .499), m = c.clone().addScaledVector(a.clone().add(b).normalize(), d / Math.cos(h));
+      const p = c.clone().addScaledVector(a, d).sub(m), q = c.clone().addScaledVector(b, d).sub(m), ang = p.angleTo(q), axis = p.clone().cross(q).normalize();
+      for (let k = 0; k <= 8; k++) out.push(p.clone().applyAxisAngle(axis, ang * k / 8).add(m));
+    }
+    return out.concat(pts[pts.length - 1]);
   };
-  add(merge(chain(V(0, 0, BAR - 2), V(0, 0, 135))), M.chain, clampAt, hanging);
-  eyes.forEach(x => {
-    const a = V(0, 48, eyeZ(x) - 4), b = V(0, SPREAD / 2, TZ + BAR), leg = merge(chain(a, b)), back = leg.clone().rotateZ(Math.PI);
-    add(leg, M.chain, each(2, 12, (s, k) => [s ? x : -x, k * BAY, 0]), hanging);
-    add(back, M.chain, each(2, 12, (s, k) => [s ? x : -x, (k + 1) * BAY, 0]), hanging);
+  class Path extends Curve {
+    constructor(pts) { super(); this.pts = pts; this.at = [0]; pts.slice(1).forEach((p, i) => this.at.push(this.at[i] + p.distanceTo(pts[i]))); }
+    getPoint(t) { const L = this.at, d = t * L[L.length - 1]; let i = 1; while (i < L.length - 1 && L[i] < d) i++; return this.pts[i - 1].clone().lerp(this.pts[i], (d - L[i - 1]) / (L[i] - L[i - 1] || 1)); }
+    getPointAt(t) { return this.getPoint(t); }
+  }
+  const oval = (x, y, r, seg, n) => {  /* chain link: half width and half length of its centre line */
+    const c = Array.from({ length: 24 }, (_, i) => { const a = (i + .5) / 12 * Math.PI; return V(x * Math.cos(a), (y - x) * Math.sign(Math.sin(a)) + x * Math.sin(a), 0); });
+    return new TubeGeometry(new Path(c.concat(c[0].clone())), seg, r, n, true);
+  };
+  const span = (a, b) => Array.from({ length: b - a }, (_, i) => a + i), grid = (rows, list, f) => rows.flatMap(i => list.map(k => f(i, k)));
+  const ALL_ROWS = span(0, ROWS), closeRows = span(ROWS - CLOSE, ROWS), farRows = span(0, ROWS - CLOSE);
+
+  const HOLE = 137.5, w = 84.17, S = [[4.65, HOLE], [4.65, 125], [w, 53], [w, -58], [45.6, -58], [45.6, -92]];
+  const clamps = list => grid(ALL_ROWS, list, (i, k) => [rowX(i), Math.floor(k / 2) * BAY + (k % 2 ? 2250 : 750), TZ]);
+  const ear = s => new CylinderGeometry(12.5, 12.5, 2.8, 16, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).translate(s * 4.65, 0, HOLE);
+  add(merge([alongY(outline(S.concat(S.slice().reverse().map(([x, z]) => [-x, z])), 2.8), 25, -12.5), ear(1), ear(-1)]), M.strap, clamps(span(0, 24)), hanging);
+  const bolt = (a, b, r, n) => rod(V(a, 0, HOLE), V(b, 0, HOLE), r, n);
+  add(merge([bolt(-7, 7, 2.5, 10), bolt(6.05, 7.05, 5, 18), bolt(-7.05, -6.05, 5, 18), bolt(7.05, 9.6, 4.7, 18), bolt(-12, -7.05, 4.6, 6), new SphereGeometry(3.9, 12, 8).translate(-12, 0, HOLE)]), M.bolt, clamps(span(0, NEAR * 2)), hanging);
+  add(bolt(-13, 9.6, 4, 6), M.bolt, clamps(span(NEAR * 2, 24)), hanging, false);
+  add(merge([rod(V(6.25, -748, BAR + 1), V(6.25, 748, BAR + 1), 2, 8), ...[-756, 756].map(y => new TorusGeometry(8, 2, 6, 16).translate(6.25, y, BAR + 1))]),
+    M.steel, each(ROWS, 12, (i, k) => [rowX(i), k * BAY + 1500, TZ]), hanging);
+
+  /* the hook: 150 mm tall, 12 mm rod; then the link in its eye, and the height where the V's legs hang */
+  const HT = BEAM + 39.6, HL = HT - 138, LINKZ = HL - 13.7, WIRE = LINKZ - 23;
+  const hookLine = [[29.6, BEAM - 36], [29.6, HT], [-29.6, HT], [-29.6, BEAM - 43], [18, BEAM - 54], [18, HL], [-18, HL], [-18, BEAM - 54.4]].map(([y, z]) => V(0, y, z));
+  const hook = (seg, n) => merge([new TubeGeometry(new Path(bent(hookLine, 17)), seg, 6, n), ...[hookLine[0], hookLine[7]].map(p => new SphereGeometry(6, n, 6).scale(1, 1, .35).translate(p.x, p.y, p.z))]);
+  /* the last beam is pulled from the other side, so its hooks are turned round */
+  const hookAt = list => grid(ALL_ROWS, list, (i, k) => (k === ARCHES - 1 ? new Matrix4().makeRotationZ(Math.PI) : new Matrix4()).setPosition(rowX(i), k * BAY, 0));
+  const ring = (seg, n) => merge([oval(10, 23, 3, seg, n).rotateX(Math.PI / 2).translate(0, 0, LINKZ), rod(V(10, 0, LINKZ - 9), V(10, 0, LINKZ + 2), 6.2, 6)]);
+  [[span(0, NEAR), 72, 12, 36, 8], [span(NEAR, ARCHES), 30, 5, 12, 4]].forEach(([list, a, b, c, d]) => {
+    add(hook(a, b), M.hook, hookAt(list), hanging); add(ring(c, d), M.chain, grid(ALL_ROWS, list, (i, k) => [rowX(i), k * BAY, 0]), hanging);
   });
+
+  const LINK = oval(3, 7, 1.1, 8, 3), FINE = oval(3, 7, 1, 18, 5), QUICK = oval(6.2, 15.7, 1.75, 20, 6), LAST = oval(4.5, 12, 1, 18, 5), FAR = oval(6.2, 15.7, 1.9, 8, 3), Q = Math.PI / 2;
+  const chain = (a, b, from, to, ends, first, extra) => {  /* links between two distances from a, every other one turned; ends: links drawn at each end, 0 for all; extra: [link, distance, turn] */
+    const dir = b.clone().sub(a).normalize(), q = new Quaternion().setFromUnitVectors(UP, dir), out = [], at = d => a.clone().addScaledVector(dir, d);
+    const put = (g, d, turn) => { const p = at(d); out.push(g.clone().rotateY(turn).applyQuaternion(q).translate(p.x, p.y, p.z)); };
+    extra.forEach(e => put(...e));
+    let n = Math.round((to - from) / 12.1); if (n % 2 === 0) n++; const step = (to - from) / n;
+    for (let i = 0; i <= n; i++) if (!ends || i < ends || i > n - ends) put(ends ? LINK : FINE, from + i * step, (i + first) % 2 ? Q : 0);
+    return merge(ends ? out.concat(strip(at(from + (ends - .6) * step), at(to - (ends - .6) * step))) : out);
+  };
+  const legs = ends => {  /* one leg of the V, from the link in the hook to the end of the rod */
+    const a = V(2.4, 0, WIRE), b = V(0, SPREAD / 2, TZ + BAR - 4), n = a.distanceTo(b);
+    const q = ends === 2 ? FAR : QUICK;
+    return chain(a, b, 32, n - 32, ends, 0, [[q, 11, Q], [q, n - 11, 0]]);
+  };
+  const DROP = BAR - 4 - HOLE, drops = ends => chain(V(0, 0, BAR - 4), V(0, 0, HOLE), 3.5, DROP - 25.5, ends, 1, [[ends === 2 ? FAR : LAST, DROP - 8.4, Q]]);
+  [[0, closeRows, 1, 3], [6, farRows, 1, 3], [6, ALL_ROWS, 0, 1], [2, ALL_ROWS, 3, 12]].forEach(([ends, rows, k0, k1]) => {
+    const leg = legs(ends), back = leg.clone().rotateZ(Math.PI), bays = span(k0, k1);
+    add(leg, M.chain, grid(rows, bays, (i, k) => [rowX(i), k * BAY, 0]), hanging);
+    add(back, M.chain, grid(rows, bays, (i, k) => [rowX(i), (k + 1) * BAY, 0]), hanging);
+    add(drops(ends), M.chain, grid(rows, bays.flatMap(k => [k * BAY + 750, k * BAY + 2250]), (i, y) => [rowX(i), y, TZ]), hanging);
+  });
+
+  /* frame of the hanging version: a diagonal from beam to arch on each side, and a flat truss under the beams of the end bays */
+  crossBeam(hanging, BEAM, [PITCH * 2, PITCH * 5], [210]);
+  { const bx = PITCH * 5, ax = PITCH * 2 + 95, z = archZ(ax), z0 = BEAM - 56;
+    add(merge([rod(V(bx, 47, BEAM), V(ax, 47, z), 16), rod(V(bx, 20, BEAM), V(bx, 70, BEAM), 6, 6), rod(V(ax, 30, z), V(ax, 70, z), 6, 6)].flatMap(pair)), M.steel, archAt, hanging);
+    add(merge([[3212, 4485], [3060, 2060], [664, 1930]].flatMap(([f, t]) => [1, -1].flatMap(s => [[0, BAY], [LEN, LEN - BAY]].flatMap(([y0, y1]) =>
+      [rod(V(s * f, y0, z0), V(s * t, y1, z0), 21, 10), box(100, 72, 5, s * f, y0, BEAM - 33), box(100, 72, 5, s * t, y1, BEAM - 33)])))), M.steel, null, hanging); }
 
   /* ---------- bags and plants ---------- */
   /* the strawberry coco bag: white film, printed logo, 6 + 5 round holes staggered along its two edges, one for each plant */
@@ -216,7 +271,7 @@ function start() {
   /* ---------- standing version: a post in a ground socket every 1.5 m, two bent arms, a gutter on each ---------- */
   const POST = 900, STRUT = 640, OFF = 212.5, RIM = POST - 50 + 90.3, standX = i => (i - 2.5) * 1500;
   const buildStand = () => {
-    const g = new Group(); world.add(g);
+    const g = new Group(); world.add(g); crossBeam(g, 2150, [PITCH * 2, PITCH * 5]);
     const at = each(6, 24, (i, k) => [standX(i), 757 + k * 1500, 0]), top = POST - 20, low = top - 35, inn = OFF - 50, out = OFF + 50;
     const bend = (pts, rad) => {  /* round the corners of the bent rod */
       const v = pts.map(p => V(p[0], 0, p[1])), path = [v[0]];
@@ -256,7 +311,9 @@ function start() {
   const SETS = { hang: {
     all: ALL,
     rows: { p: at(aisle, 260, 1960), t: at(aisle, 5200, 1700), fit: 0 },
-    hang: { p: at(6350, 4950, 2420), t: at(4318, 4480, 2130), fit: 1.9 },
+    hang: { p: at(5900, 7480, 2420), t: at(4318, 6060, 2190), fit: 1.15 },
+    hook: { p: at(4640, 6330, 2765), t: at(4318, 6000, 2690), fit: .2 },
+    clamp: { p: at(4680, 7040, 1850), t: at(4318, 6750, 1690), fit: .33 },
     gutter: { p: at(rowX(7) + 430, -400, 1860), t: at(rowX(7) + 10, 170, 1610), fit: .62 }
   }, stand: {
     all: ALL,
@@ -295,7 +352,7 @@ function start() {
   const pb = host.querySelector('[data-plants]');
   pb.addEventListener('click', () => { const on = !plants[0].visible; plants.forEach(p => { p.visible = on; }); pb.setAttribute('aria-pressed', on); renderer.shadowMap.needsUpdate = true; draw(); });
   const show = (t, jump) => {  /* swap the model and keep the chosen view, so the two are easy to compare */
-    type = t; VIEWS = SETS[t];
+    type = t; VIEWS = SETS[t]; if (!VIEWS[name]) name = 'hang';
     if (t === 'stand' && !standing) { standing = buildStand(); plants[1].visible = plants[0].visible; }
     hanging.visible = t === 'hang'; if (standing) standing.visible = t === 'stand';
     host.dataset.type = t; host.querySelectorAll('[data-model]').forEach(b => b.setAttribute('aria-pressed', b.dataset.model === t));
