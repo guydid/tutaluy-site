@@ -47,9 +47,9 @@ function start() {
     return g.translate(m.x, m.y, m.z);
   };
   const box = (w, l, h, x, y, z) => new BoxGeometry(w, l, h).translate(x, y, z);
-  const strip = (a, b) => {  /* chain, middle part: two crossed strips */
+  const strip = (a, b, w, t) => {  /* chain, middle part: two crossed strips */
     const d = b.clone().sub(a), q = new Quaternion().setFromUnitVectors(UP, d.clone().normalize()), m = a.clone().add(b).multiplyScalar(.5);
-    return [[6.5, 2], [2, 6.5]].map(([w, t]) => new BoxGeometry(w, d.length(), t).applyQuaternion(q).translate(m.x, m.y, m.z));
+    return [[w, t], [t, w]].map(([x, z]) => new BoxGeometry(x, d.length(), z).applyQuaternion(q).translate(m.x, m.y, m.z));
   };
   const plain = g => { const o = g.index ? g.toNonIndexed() : g; o.deleteAttribute('uv'); return o; };
   const merge = list => mergeGeometries(list.map(plain));
@@ -162,21 +162,23 @@ function start() {
     add(hook(a, b), M.hook, hookAt(list), hanging); add(ring(c, d), M.chain, grid(ALL_ROWS, list, (i, k) => [rowX(i), k * BAY, 0]), hanging);
   });
 
-  const LINK = oval(3, 7, 1.1, 8, 3), FINE = oval(3, 7, 1, 18, 5), QUICK = oval(6.2, 15.7, 1.75, 20, 6), LAST = oval(4.5, 12, 1, 18, 5), FAR = oval(6.2, 15.7, 1.9, 8, 3), Q = Math.PI / 2;
-  const chain = (a, b, from, to, ends, first, extra) => {  /* links between two distances from a, every other one turned; ends: links drawn at each end, 0 for all; extra: [link, distance, turn] */
+  /* chain sizes: a light and a fine link, pitch, and the strips that stand in for the middle; the V is 4 mm DIN 766 (16 x 13.7) */
+  const V4 = [oval(4.85, 10, 2.1, 8, 3), oval(4.85, 10, 2, 18, 6), 16, [11, 4]], THIN = [oval(3, 7, 1.1, 8, 3), oval(3, 7, 1, 18, 5), 12.1, [6.5, 2]];
+  const QUICK = oval(6.2, 15.7, 1.75, 20, 6), LAST = oval(4.5, 12, 1, 18, 5), FAR = oval(6.2, 15.7, 1.9, 8, 3), Q = Math.PI / 2;
+  const chain = ([light, fine, pitch, flat], a, b, from, to, ends, first, extra) => {  /* links between two distances from a, every other one turned; ends: links drawn at each end, 0 for all; extra: [link, distance, turn] */
     const dir = b.clone().sub(a).normalize(), q = new Quaternion().setFromUnitVectors(UP, dir), out = [], at = d => a.clone().addScaledVector(dir, d);
     const put = (g, d, turn) => { const p = at(d); out.push(g.clone().rotateY(turn).applyQuaternion(q).translate(p.x, p.y, p.z)); };
     extra.forEach(e => put(...e));
-    let n = Math.round((to - from) / 12.1); if (n % 2 === 0) n++; const step = (to - from) / n;
-    for (let i = 0; i <= n; i++) if (!ends || i < ends || i > n - ends) put(ends ? LINK : FINE, from + i * step, (i + first) % 2 ? Q : 0);
-    return merge(ends ? out.concat(strip(at(from + (ends - .6) * step), at(to - (ends - .6) * step))) : out);
+    let n = Math.round((to - from) / pitch); if (n % 2 === 0) n++; const step = (to - from) / n;
+    for (let i = 0; i <= n; i++) if (!ends || i < ends || i > n - ends) put(ends ? light : fine, from + i * step, (i + first) % 2 ? Q : 0);
+    return merge(ends ? out.concat(strip(at(from + (ends - .6) * step), at(to - (ends - .6) * step), ...flat)) : out);
   };
   const legs = ends => {  /* one leg of the V, from the link in the hook to the end of the rod */
     const a = V(2.4, 0, WIRE), b = V(0, SPREAD / 2, TZ + BAR - 4), n = a.distanceTo(b);
     const q = ends === 2 ? FAR : QUICK;
-    return chain(a, b, 32, n - 32, ends, 0, [[q, 11, Q], [q, n - 11, 0]]);
+    return chain(V4, a, b, 33, n - 33, ends, 0, [[q, 11, Q], [q, n - 11, 0]]);
   };
-  const DROP = BAR - 4 - HOLE, drops = ends => chain(V(0, 0, BAR - 4), V(0, 0, HOLE), 3.5, DROP - 25.5, ends, 1, [[ends === 2 ? FAR : LAST, DROP - 8.4, Q]]);
+  const DROP = BAR - 4 - HOLE, drops = ends => chain(THIN, V(0, 0, BAR - 4), V(0, 0, HOLE), 3.5, DROP - 25.5, ends, 1, [[ends === 2 ? FAR : LAST, DROP - 8.4, Q]]);
   [[0, closeRows, 1, 3], [6, farRows, 1, 3], [6, ALL_ROWS, 0, 1], [2, ALL_ROWS, 3, 12]].forEach(([ends, rows, k0, k1]) => {
     const leg = legs(ends), back = leg.clone().rotateZ(Math.PI), bays = span(k0, k1);
     add(leg, M.chain, grid(rows, bays, (i, k) => [rowX(i), k * BAY, 0]), hanging);
