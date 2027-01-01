@@ -1,39 +1,49 @@
 (function(){
   var EN={
-    'nav-why':'Benefits','login':'Sign in','nav-back':'\u2190 tutaluy','f-priv':'Privacy','f-acc':'Accessibility','nav-ai':'Assistant','nav-day':'A day inside','nav-how':'How it works','nav-contact':'Contact',
-    'h1':'Talk<br>to the plant.','sub':'AI that learns your greenhouse and your crop, and turns the data into water and fertiliser savings and a better yield.',
-    'cta':'Talk to us','cta2':'What the plant says','obj-k':'Substrate moisture · Gutter 4','obj-live':'now',
-    'why-h':'Irrigate by the plant,<br>not by the clock.','why-l':'When you can see what is happening in the substrate, every drop lands exactly where it should.',
-    'pr1':'Save<br><em>water.</em>','pr1p':'Irrigate when the substrate dries out; stop when drainage reaches the target.',
-    'pr2':'Save<br><em>fertiliser.</em>','pr2p':'Drain EC shows what the plant actually takes up. What is not absorbed is not added.',
-    'pr3':'More<br><em>yield.</em>','pr3p':'A plant without stress does not drop fruit. A stable substrate means a stable harvest.',
-    'pr4':'Simple<br><em>to use.</em>','pr4p':'One screen on your phone, and a conversation with NITUR, your digital agent.',
-    'ai-h':'A personal assistant<br>that knows your plants.','ai-l':'An assistant that knows your plots, varieties, irrigation and fertigation regimes. Consult it just as you would an agronomist who has been with you for many seasons.',
-    'a1t':'Learns','a1h':'How you grow','a1p':'Irrigation, fertigation, varieties and planting dates. Every season it gets to know you better.',
-    'a2t':'Listens','a2h':'To the plant’s needs','a2p':'The sensors report what is happening in the substrate; the assistant weighs it against the weather and the growth stage.',
-    'a3t':'Integrates','a3h':'Into a single insight','a3p':'A recommendation with a reasoned explanation, ready to enter into the controller. You decide; it remembers.',
-    'ch-top':'Assistant · Greenhouse 91',
-    'ch-time':'real message',
+    'nav-field':'What you see','nav-control':'Controllers','nav-alerts':'Alerts','login':'Sign in','nav-back':'\u2190 tutaluy','f-priv':'Privacy','f-acc':'Accessibility','nav-ai':'AI agent','nav-how':'Getting started','nav-contact':'Contact',
+    'h1':'AI in<br>the field.','sub':'It reads the sensors in your plot and tells you when and how much to irrigate and feed.',
+    'cta':'Talk to us','cta2':'See what it shows',
+    'why-h':'Irrigate by the plant,<br>not by the clock.',    'pr1':'Save<br><em>water.</em>','pr1p':'Irrigate only when the substrate dries.',
+    'pr2':'Save<br><em>fertiliser.</em>','pr2p':'Add only what the plant takes up.',
+    'pr3':'More<br><em>yield.</em>','pr3p':'No stress, a steady harvest.',
+    'pr4':'Simple<br><em>to use.</em>','pr4p':'One screen on your phone.',
+    'ai-h':'An AI agent<br>that knows your plants.','ai-l':'Like an agronomist who has been with you for many seasons.',
+    'a1t':'Learns','a1h':'How you grow','a1p':'Varieties, dates and lessons from every season.',
+    'a2t':'Listens','a2h':'To the plant’s needs','a2p':'Sensors, weather and growth stage.',
+    'a3t':'Integrates','a3h':'Into a single insight','a3p':'A recommendation with a reason. You decide.',
+    'ch-top':'Agent · Greenhouse 91',
+    'ch-time':'based on a real message',
     'm4':'A short daily review.',
-    'm5':'Today went smoothly. Two items for your attention:<br><b>Plot 5:</b> in the morning only 300 L were delivered over 60 minutes (a low flow of 0.3 m³/h), and an error was logged at the end of the irrigation. Check whether the filter or the drippers are blocked.<br><b>Plot 4:</b> moisture is high and steady (85–86%), but the measured bag produced almost no drainage after the morning irrigation (only 0.12 L). The row still seems to be rewetting after the dry spell; I’ll check again tomorrow morning.<br><b>Plot 3:</b> drainage rose through the day (25% in the morning, 41–43% at noon, still under the 50% threshold). If the trend continues tomorrow, we drop one pulse. <b>Plot 2:</b> the shortened pulses ran as planned. <b>Plot 1:</b> the noon pulse did its job; moisture held at 60–61.7% all day, well clear of the threshold. <b>Plots 6–7:</b> all fine.',
-    'ask':'Ask the assistant\u2026',
-    'day-h':'A sample<br>day.','day-l':'What you see on the screen, and what you do about it.',
-    'd1h':'Morning','d1p':'Overnight data on the screen. The assistant drafts today’s irrigation plan; you approve it and update the controller.',
-    'd2h':'Noon','d2p':'Strong sunlight and faster uptake by the plants. The assistant recommends shorter irrigation intervals; you approve.',
-    'd3h':'Evening','d3p':'All units scanned. All quiet.',
-    's-top':'Greenhouse 91 · Strawberry','s-time':'Sat · 17:45',
-    't1':'Substrate moisture','t2':'Drain EC','t2s':'target 1.8\u20132.2','t3':'Drain · gutter 2','t3s':'target 20–30','t4':'Substrate temperature','t5':'Daily water use','t5s':'7 irrigations','t6':'Drain pH',
-    'ok':'In range','low':'Below target','al-b':'Gutter 2','al-t':'14% drainage over three consecutive irrigations. Check the drippers.',
-    'note':'A real screen from the system, greenhouse 91.',
-    'how-h':'A complete solution,<br>not just equipment.','how-l':'We measure only what the crop needs. Installation is an integral part of the project.',
-    'st1h':'Measuring in substrate or soil','st1p':'Moisture, pH, EC, nutrition, temperature and drainage.',
-    'st2h':'Data collection and learning','st2p':'Integrates with most common irrigation controllers. The data streams to the cloud, and the system learns the characteristics of your greenhouse.',
-    'st3h':'Control and monitoring','st3p':'On phone and desktop. Real-time tracking, an overnight summary and immediate alerts when something drifts.',
-    'pt1b':'The data stays yours.','pt1':'Full access on a private server or in the cloud, with full data export.',
-    'pt0b':'Suits soil too.','pt0':'Orchards, field crops and more, with sensors matched to the crop.',
-    'pt2b':'Grows with your business.','pt2':'From a single gutter to arrays of tens of thousands of plants.',
-    'pt3b':'Built on hands-on experience.','pt3':'Developed in the field and proven under real growing conditions.',
-    'c-h':'Let’s hear<br>what the plant says.','c-l':'Tell us what you grow, and we’ll come back with a tailored proposal.',
+    'm5':'Today went smoothly. One item for your attention:<br><b>Plot 5:</b> only 300 L were delivered in 60 minutes this morning. Check whether the filter or the drippers are blocked.<br><b>All other plots:</b> fine.',
+    'ask':'Ask the agent\u2026',
+    'field-h':'One look,<br>and you know.','field-l':'One irrigation, from filter to drain. Tap a point.',
+    'field-n':'A simulation with sample data.',
+    's-filter-t':'Filter','s-filter-q':'Is the filter clean?','s-filter-p':'Flow dropping? You get an alert before the plant feels it.','s-filter-u':'of the normal flow','s-filter-c':'orange line: the alert threshold, 85%',
+                        's-water-t':'Water','s-water-q':'How much water really arrived?','s-water-p':'Every litre is counted and compared with the plan.','s-water-u':'m³ today','s-water-c':'of 9.6 m³ planned',
+    's-fert-t':'Fertiliser','s-fert-q':'Is the fertiliser going in properly?','s-fert-p':'How much each pump injected, and how much is left in the tank.','s-fert-u':'EC at the dripper','s-fert-c':'pH 6.1 · bars: fertiliser per day, last week',
+    's-valve-t':'Valves','s-valve-q':'What is irrigating now?','s-valve-p':'Which valve is open, how long is left and what comes next.','s-valve-u':'min left','s-valve-c':'Greenhouse 1 is open · Greenhouse 2 is next',
+    's-sub-t':'Substrate','s-sub-q':'Is the plant thirsty?','s-sub-p':'Moisture through the day, with every irrigation marked.','s-sub-u':'substrate moisture','s-sub-c':'average of 2 sensors',
+    's-drain-t':'Drainage','s-drain-q':'How much ran out?','s-drain-p':'Drainage after every irrigation, and whether salts build up.','s-drain-u':'drainage','s-drain-c':'on target, 20% to 30%',
+    's-climate-t':'Climate','s-climate-q':'What is happening around the plant?','s-climate-p':'Heat, humidity and radiation drive the fans, screen and curtain.','s-climate-u':'in the greenhouse','s-climate-c':'temperature now',
+    'sn-h':'Sensors.<br><em>What we measure.</em>','sn1':'Substrate moisture','sn1s':'when the plant is thirsty','sn2':'Water meter',
+    'sn2s':'m³ per hour','sn3':'Drainage','sn3s':'how much ran out','sn4':'EC and pH',
+    'sn4s':'at the dripper and the drain','sn5':'Fertiliser tanks','sn5s':'amount and composition','sn6':'Heat and humidity',
+    'sn6s':'inside the greenhouse','col-s':'for a small site','col-c':'for controlled fertigation','con-n':'They keep working without internet. The system also supports other irrigation controllers.',
+    'cd1':'Irrigation','cd1s':'Greenhouse 1 is open','cd2':'Fertigation','cd2s':'by EC and pH',
+    'cd3':'Filters','cd3s':'flow is normal','cd4':'Circulation fans','cd4s':'running',
+    'cd5':'Exhaust fans','cd5s':'above 30°','cd6':'Thermal screen','cd6s':'at 17:30',
+    'cd7':'Curtain height','cd7s':'at 18:00','nav-sensors':'Sensors',
+    'talk-who':'AI agent','c-filter':'Filter','c-filter-v':'OK','c-water':'Flow, m³/h','c-fert':'Fertiliser, L/h','c-valve':'Valve','c-sub':'Moisture','c-drain':'Drainage','c-climate':'Heat',
+    'con-h':'Controllers.<br><em>What we run.</em>','con-l':'From your phone, by the clock or by a sensor.',
+           'r6b':'EC and pH monitoring','r6c':'EC and pH control','r7b':'Up to 12 valves','r7c':'Expandable',
+    'al-h':'Rings only<br>when it matters.','al-l':'A fault that puts the plant at risk reaches you at once. The rest waits for the daily summary.',    'al-now':'At once','al-dig':'In the daily summary',
+    'al1h':'No flow during irrigation · Greenhouse 2','al1p':'Check the valve, pump and water meter.',
+    'al2h':'Fertiliser missing from pump 2 · Greenhouse 1','al2p':'Check the pump and its tank.',
+    'al3h':'Low drain pH · Greenhouse 3','al3p':'Check the acid dosing.',
+    'al4':'Low flow on valve 4, 71% of normal.','al5':'Irrigation in the tunnel ran longer than usual.','al6':'Moisture below the threshold in plot 5.',
+    'how-h':'Install,<br>connect, see.',
+    'st1h':'Choose what to measure','st1p':'By your crop and what you already have.','st2h':'Install and connect','st2p':'Installation is part of the project.','st3h':'Open it on your phone','st3p':'Live data, a summary and alerts.',
+    'pt1b':'The data stays yours',    'pt0b':'Suits soil too',    'pt2b':'Grows with your business',    'pt3b':'Built on hands-on experience',    'c-h':'Let’s hear<br>what the plant says.','c-l':'Tell us what you grow, and we’ll come back with a tailored proposal.',
     'f-n':'Name','f-p':'Phone','f-c':'Crop','f-s':'Gutters / dunam','f-btn':'Send on WhatsApp',
     'o1':'Strawberry','o2':'Tomato','o3':'Cucumber','o4':'Pepper','o6':'Orchard','o7':'Field crop','o5':'Other',
     'consent':'This opens a WhatsApp link with the details you entered; we use them only to get in touch with you. <a href="../en/privacy.html">Privacy policy</a>.',
@@ -52,6 +62,7 @@
     // The dashboard is another origin and can't read nitur-lang, so the login
     // link carries the choice; the dashboard's login page follows it.
     document.querySelectorAll('a.login').forEach(function(a){a.href='https://dashboard.nitur-ai.com/v2?lang='+lang;});
+    document.querySelectorAll('img[data-alt-en]').forEach(function(m){if(!m.dataset.altHe)m.dataset.altHe=m.alt;m.alt=lang==='en'?m.dataset.altEn:m.dataset.altHe;});
     btn.textContent=lang==='en'?'עב':'EN';btn.setAttribute('aria-label',lang==='en'?'עברית':'English');
   }
   btn.addEventListener('click',function(){lang=lang==='en'?'he':'en';try{localStorage.setItem('nitur-lang',lang);}catch(e){}apply();});
@@ -74,13 +85,6 @@
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   function fit(c){var r=c.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
     if(!r.width||!r.height)return null;c.width=r.width*dpr;c.height=r.height*dpr;var x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {x:x,w:r.width,h:r.height};}
-  function series(n,base,amp,seed){var out=[],v=base,s=seed;for(var i=0;i<n;i++){s=(s*9301+49297)%233280;var r=s/233280-.5;v+=r*amp*.3;v+=(base-v)*.08;out.push(v);}return out;}
-  function line(x,w,h,data,col,fill,pad){var min=Math.min.apply(null,data),max=Math.max.apply(null,data),rg=(max-min)||1;
-    function px(i){return pad+i/(data.length-1)*(w-pad*2);}function py(v){return h-pad-(v-min)/rg*(h-pad*2);}
-    if(fill){x.beginPath();x.moveTo(px(0),h);data.forEach(function(v,i){x.lineTo(px(i),py(v));});x.lineTo(px(data.length-1),h);x.closePath();x.fillStyle=fill;x.fill();}
-    x.beginPath();data.forEach(function(v,i){i?x.lineTo(px(i),py(v)):x.moveTo(px(i),py(v));});x.strokeStyle=col;x.lineWidth=2;x.lineJoin='round';x.stroke();
-    var lx=px(data.length-1),ly=py(data[data.length-1]);x.beginPath();x.arc(lx,ly,3.5,0,Math.PI*2);x.fillStyle=col;x.fill();}
-
   /* behind the hero: gentle heartbeat lines, like the one running through the logo */
   var sky=document.getElementById('sky'),skyT=0;
   function beat(x,w,h,y,amp,phase,period,col,lw){
@@ -104,12 +108,70 @@
   drawSky();
   if(!reduce)(function loop(){skyT+=.6;drawSky();requestAnimationFrame(loop);})();
 
-  var defs={vwc:[61,6,23,'#EDEEEA'],ec:[2.0,.3,3,'#EDEEEA'],drain:[14,8,5,'#F2C14E'],temp:[22.6,3,17,'#EDEEEA'],water:[0,0,1,'#EDEEEA'],ph:[5.8,.3,11,'#EDEEEA']};
-  function drawTiles(){document.querySelectorAll('.tile').forEach(function(t){var k=t.getAttribute('data-k'),d=defs[k],c=t.querySelector('canvas'),g=fit(c);if(!g)return;
-    var x=g.x;x.clearRect(0,0,g.w,g.h);var data;
-    if(k==='water'){data=[];var acc=0;for(var i=0;i<48;i++){if(i%7===3)acc+=445;data.push(acc);}}
-    else data=series(48,d[0],d[1],d[2]);
-    line(x,g.w,g.h,data,d[3],d[3]==='#EDEEEA'?'rgba(237,238,234,.08)':'rgba(242,193,78,.14)',4);});}
-  drawTiles();
-  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawSky();drawTiles();},120);});
+  /* the water line: a tab per point; on a phone the drawing moves to the point */
+  var scene=document.querySelector('.scene'),svg=document.getElementById('scene'),tabs=[].slice.call(document.querySelectorAll('.tabs [role=tab]'));
+  var VW=1360,CX={filter:1267,water:1096,fert:920,valve:686,sub:330,drain:270,climate:300},narrow=matchMedia('(max-width: 760px)'),vx=null,raf=0,cur='sub';
+  document.documentElement.classList.add('js');scene.classList.add('on');
+  function view(jump){
+    cancelAnimationFrame(raf);
+    if(!narrow.matches){svg.setAttribute('viewBox','0 0 '+VW+' 440');vx=null;return;}
+    var w=Math.min(VW,440*svg.clientWidth/(svg.clientHeight||300)),to=Math.max(0,Math.min(VW-w,CX[cur]-w/2));
+    function put(){svg.setAttribute('viewBox',vx+' 0 '+w+' 440');}
+    if(jump||reduce||vx==null){vx=to;put();return;}
+    (function step(){vx+=(to-vx)*.16;if(Math.abs(to-vx)<1)vx=to;else raf=requestAnimationFrame(step);put();})();
+  }
+  function pick(k,focus){
+    cur=k;
+    tabs.forEach(function(t){var on=t.id==='t-'+k;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+      if(on){if(focus)t.focus({preventScroll:true});var bar=t.parentNode;if(bar.scrollWidth>bar.clientWidth){var a=t.getBoundingClientRect(),b=bar.getBoundingClientRect();bar.scrollBy({left:a.left+a.width/2-b.left-b.width/2,behavior:reduce?'auto':'smooth'});}}});
+    svg.querySelectorAll('.st').forEach(function(g){g.classList.toggle('cur',g.getAttribute('data-s')===k);});
+    view();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){pick(t.id.slice(2));});
+    t.addEventListener('keydown',function(e){
+      var fwd=document.documentElement.dir==='rtl'?'ArrowLeft':'ArrowRight',back=fwd==='ArrowLeft'?'ArrowRight':'ArrowLeft';
+      var n=e.key===fwd?i+1:e.key===back?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;
+      if(n==null)return;e.preventDefault();pick(tabs[(n+tabs.length)%tabs.length].id.slice(2),true);
+    });
+  });
+  svg.addEventListener('click',function(e){var g=e.target.closest('.st');if(g)pick(g.getAttribute('data-s'));});
+  pick('water');
+
+  /* the live drawing: one irrigation, open to drain, in 30 s of sample data */
+  var LEN=30,OPEN=4,SHUT=22,MIN=5,sim=reduce?18:3,last=0,seen=false,paused=reduce,stateEl=document.getElementById('state'),pauseBtn=document.getElementById('pause'),talk=document.getElementById('talk');talk.hidden=false;
+  function ease(a,b,x){x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x);}
+  function put(k,v){var e=svg.querySelector('[data-c='+k+'] .v');if(e.textContent!==v)e.textContent=v;}
+  function big(k,v){var e=document.querySelector('#p-'+k+' .val b');if(e.textContent!==v)e.textContent=v;}
+  function cap(k,v){var e=document.querySelector('#p-'+k+' .val small');if(e.textContent!==v)e.textContent=v;}
+  function clock(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2);}
+  function paint(){
+    var t=sim,E=lang==='en',on=t>=OPEN&&t<SHUT,left=(SHUT-t)/(SHUT-OPEN)*MIN*60,w=Math.sin(t*2.1)*.1;
+    var flow=on?Math.max(0,11.6*ease(OPEN,OPEN+2,t)+w):0,fert=on?38*ease(OPEN+2,OPEN+4,t)*(1-ease(SHUT-3,SHUT-1,t)):0;
+    var wet=t<OPEN?69.6-t*.15:t<SHUT+1?69+7.4*ease(OPEN+1,SHUT+1,t):76.4-6.8*ease(SHUT+1,LEN,t);
+    var drain=t<OPEN?24:24*ease(OPEN+9,SHUT+3,t),heat=31+.4*Math.sin(t/LEN*6.283);
+    put('water',flow.toFixed(1));put('fert',String(Math.round(fert)));put('valve',on?clock(left):E?'shut':'סגור');
+    put('sub',wet.toFixed(1)+'%');put('drain',Math.round(drain)+'%');put('climate',heat.toFixed(1)+'°');
+    big('sub',wet.toFixed(1)+'%');big('drain',Math.round(drain)+'%');big('climate',heat.toFixed(1)+'°');big('valve',String(on?Math.ceil(left/60):0));
+    cap('valve',on?(E?'Greenhouse 1 is open · Greenhouse 2 is next':'חממה 1 פתוחה · אחריה חממה 2'):(E?'All valves are shut':'כל המגופים סגורים'));
+    cap('drain',drain>=20?(E?'on target, 20% to 30%':'בתוך היעד, 20% עד 30%'):(E?'being measured · target 20% to 30%':'נמדד עכשיו · יעד 20% עד 30%'));
+    var bar=document.getElementById('drainbar');bar.setAttribute('width',drain*6);bar.setAttribute('x',300-drain*6);
+    var open=.45+.4*ease(30.7,31.3,heat);document.getElementById('shade').setAttribute('transform','translate('+(486*(1-open)).toFixed(1)+' 0) scale('+open.toFixed(3)+' 1)');
+    var up=150-90*ease(30.7,31.3,heat);document.getElementById('roll').setAttribute('height',up.toFixed(1));document.getElementById('rollbar').setAttribute('y',(196+up).toFixed(1));
+    scene.classList.toggle('rest',!on);scene.classList.toggle('dry',!(t>OPEN+9&&t<SHUT+3));scene.classList.toggle('still',paused);
+    stateEl.classList.toggle('on',on);
+    stateEl.children[1].textContent=on?(E?'Irrigating now':'משקה עכשיו'):(E?'At rest':'במנוחה');
+    stateEl.children[2].textContent=on?(E?'Greenhouse 1, '+clock(left)+' min left':'חממה 1, נותרו '+clock(left)+' דק׳'):t>=SHUT?(E?'The irrigation is done, the drain is checked':'ההשקיה הסתיימה, בודקים את הנקז'):(E?'The next irrigation is about to start':'ההשקיה הבאה עומדת להתחיל');
+    var q=t<OPEN?0:t<OPEN+4?1:t<SHUT?2:3,Q=(E?[['Is it time to irrigate?','Yes. Moisture is down to 69% and the greenhouse is at 31°.'],['Is everything all right?','Greenhouse 1 has opened. The flow is climbing to 11.6 m³/h, as usual.'],['Is the fertiliser going in?','Yes. The water flow is normal too, and moisture is rising.'],['How did the irrigation go?','Well. Drainage is on target, so nothing needs changing next time.']]
+      :[['הגיע הזמן להשקות?','כן. הרטיבות ירדה ל-69% ובחממה 31°.'],['הכול תקין?','חממה 1 נפתחה. הספיקה עולה ל-11.6 מ״ק לשעה, כרגיל.'],['הדשן נכנס?','כן. גם ספיקת המים תקינה, והרטיבות עולה.'],['איך הייתה ההשקיה?','טובה. הנקז בתוך היעד, אז אין מה לשנות בפעם הבאה.']])[q];
+    if(talk.children[1].textContent!==Q[0]){talk.children[1].textContent=Q[0];talk.children[2].textContent=Q[1];}
+    pauseBtn.textContent=paused?(E?'Play':'הפעלה'):(E?'Pause':'עצירה');
+  }
+  function tick(now){if(!seen||paused){last=0;return;}if(last)sim=(sim+Math.min(.25,(now-last)/1000))%LEN;last=now;paint();setTimeout(function(){requestAnimationFrame(tick);},90);}
+  function go(){if(seen&&!paused&&!last)requestAnimationFrame(tick);}
+  pauseBtn.hidden=false;pauseBtn.addEventListener('click',function(){paused=!paused;paint();go();});
+  btn.addEventListener('click',paint);
+  new IntersectionObserver(function(e){seen=e[e.length-1].isIntersecting;go();}).observe(document.getElementById('field'));
+  paint();
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){drawSky();view(true);},120);});
 })();
