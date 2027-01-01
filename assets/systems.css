@@ -31,3 +31,5 @@
 @media(max-width:600px){.parts .third{grid-column:span 3}.parts .third:last-child{grid-column:1/-1}.parts .third:last-child .ph{aspect-ratio:2/1}}
 
 .cta .ask{color:var(--ink-2);font-size:1.1rem;margin-top:14px}
+/* no product panel in this hero, so the English text needs no room beside it */
+@media(min-width:861px){[dir=ltr] .hero.page .wrap{padding-inline-end:clamp(20px,4vw,48px)}}
