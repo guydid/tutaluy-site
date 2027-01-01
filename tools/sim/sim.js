@@ -8,6 +8,7 @@ import {
 } from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import { SECTION, STRAP, DEPTH } from './strawberry-profile.js';
 import { LEAVES, TRUSSES, BERRIES } from './plant-data.js';
 
 const host = document.getElementById('sim');
@@ -111,8 +112,6 @@ function start() {
   add(new CylinderGeometry(150, 150, 60, 24).rotateX(Math.PI / 2).translate(0, 0, 30), M.concrete, archAt.flatMap(p => [[HALF, p[1], 0], [-HALF, p[1], 0]]));
 
   /* ---------- gutters, clamps, rods, chains ---------- */
-  const T = [[81.07, -9.8], [81.07, -1.1], [66.67, -1.1], [63.9, -25.3], [59.4, -25.3], [56.1, -50.2], [46.3, -52.8], [44.9, -54.6], [42.2, -55.5], [37.9, -89.19], [24.3, -89.19], [19.8, -52.23], [10.9, -52.23], [6.3, -89.19]];
-  const profile = T.concat(T.slice().reverse().map(([x, z]) => [-x, z]));
   /* rotateX(90deg) sends the shape's y to z and the extrusion to -y */
   
   /* Each row hangs from every beam: an S hook over the beam, a link in its closed eye, a V of chain, a rod between
@@ -141,7 +140,7 @@ function start() {
   const span = (a, b) => Array.from({ length: b - a }, (_, i) => a + i), grid = (rows, list, f) => rows.flatMap(i => list.map(k => f(i, k)));
   const ALL_ROWS = span(0, ROWS), closeRows = span(ROWS - CLOSE, ROWS), farRows = span(0, ROWS - CLOSE);
 
-  const HOLE = 137.5, w = 84.17, S = [[4.65, HOLE], [4.65, 125], [w, 53], [w, -58], [45.6, -58], [45.6, -92]];
+  const HOLE = 137.5, S = [[4.65, HOLE], [4.65, 125], ...STRAP];
   const clamps = list => grid(ALL_ROWS, list, (i, k) => [rowX(i), Math.floor(k / 2) * BAY + (k % 2 ? 2250 : 750), TZ]);
   const ear = s => new CylinderGeometry(12.5, 12.5, 2.8, 16, 1, false, 0, Math.PI).rotateZ(Math.PI / 2).translate(s * 4.65, 0, HOLE);
   add(merge([alongY(outline(S.concat(S.slice().reverse().map(([x, z]) => [-x, z])), 2.8), 25, -12.5), ear(1), ear(-1)]), M.strap, clamps(span(0, 24)), hanging);
@@ -195,8 +194,8 @@ function start() {
   /* ---------- bags and plants ---------- */
   /* the strawberry coco bag: white film, printed logo, 6 + 5 round holes staggered along its two edges, one for each plant */
   const HOLES = TRUSSES.map(t => [Math.sign(t[0][0]), t[0][1]]), BAG = 990;
-  const skin = new CatmullRomCurve3([[0, -48], [30, -48], [50, -46], [56, -27], [61, -21], [63.5, 0], [60, 25], [49, 38], [33, 45.5], [16, 48.5], [0, 49.5]].concat(
-    [[16, 48.5], [33, 45.5], [49, 38], [60, 25], [63.5, 0], [61, -21], [56, -27], [50, -46], [30, -48]].map(([x, z]) => [-x, z])).map(([x, z]) => V(x, 0, z)), true, 'centripetal');
+  const skin = new CatmullRomCurve3([[0, -48], [30, -48], [46, -44], [52, -30], [54, -21], [57.5, 0], [59, 22], [49, 38], [33, 45.5], [16, 48.5], [0, 49.5]].concat(
+    [[16, 48.5], [33, 45.5], [49, 38], [59, 22], [57.5, 0], [54, -21], [52, -30], [46, -44], [30, -48]].map(([x, z]) => [-x, z])).map(([x, z]) => V(x, 0, z)), true, 'centripetal');
   const ROUND = skin.getLength(), along = (() => {  /* distance round the bag, from the bottom seam, to a height on the right side */
     const p = skin.getSpacedPoints(400); return z => { for (let i = 20; i < 200; i++) if (p[i].z >= z && p[i].x > 20) return i / 400; return .5; };
   })();
@@ -257,7 +256,7 @@ function start() {
   const berries = full => mergeGeometries(BERRIES.map(p => (full
     ? new LatheGeometry([[0, 39], [5, 36], [12, 26], [15, 12], [10, 2], [0, 0]].reverse().map(q => new Vector2(...q)), 9).rotateX(-Math.PI / 2).scale(1, 1, 1)
     : new OctahedronGeometry(15, 0).scale(1, 1, 1.4).translate(0, 0, -18)).translate(...p)).map(plain));
-  const G = { gutter: alongY(outline(profile, 2.2), LEN + 120, -60), bag: bagGeo(44, [[0, .8], [7, .9], [18, .97], [40, 1], [BAG / 4, 1], [BAG / 2, 1], [BAG * .75, 1], [BAG - 40, 1], [BAG - 18, .97], [BAG - 7, .9], [BAG, .8]]), bagFar: bagGeo(16, [[0, .85], [20, 1], [BAG - 20, 1], [BAG, .85]]), leaf: metre(BLADE, true), leafFar: metre(LOW, false), berry: berries(true), berryFar: berries(false) };
+  const G = { gutter: alongY(new Shape(SECTION.map(p => new Vector2(...p))), LEN + 120, -60), bag: bagGeo(44, [[0, .8], [7, .9], [18, .97], [40, 1], [BAG / 4, 1], [BAG / 2, 1], [BAG * .75, 1], [BAG - 40, 1], [BAG - 18, .97], [BAG - 7, .9], [BAG, .8]]), bagFar: bagGeo(16, [[0, .85], [20, 1], [BAG - 20, 1], [BAG, .85]]), leaf: metre(BLADE, true), leafFar: metre(LOW, false), berry: berries(true), berryFar: berries(false) };
   const grow = (group, xs, z) => {  /* gutters at these x, rim at height z, full of bags and plants */
     const near = 12, green = new Group(); group.add(green); plants.push(green);
     const cells = (a, b) => { const r = []; xs.forEach((x, i) => { for (let j = a; j < b; j++) { const m = new Matrix4(); /* turn every other metre so the planting does not repeat */
@@ -270,10 +269,10 @@ function start() {
   grow(hanging, Array.from({ length: ROWS }, (_, i) => rowX(i)), TZ);
 
   /* ---------- standing version: a post in a ground socket every 1.5 m, two bent arms, a gutter on each ---------- */
-  const POST = 900, STRUT = 640, OFF = 212.5, RIM = POST - 50 + 90.3, standX = i => (i - 2.5) * 1500;
+  const POST = 900, STRUT = 640, OFF = 212.5, RIM = POST - 46 + DEPTH, standX = i => (i - 2.5) * 1500;
   const buildStand = () => {
     const g = new Group(); world.add(g); crossBeam(g, 2150, [PITCH * 2, PITCH * 5]);
-    const at = each(6, 24, (i, k) => [standX(i), 757 + k * 1500, 0]), top = POST - 20, low = top - 35, inn = OFF - 50, out = OFF + 50;
+    const at = each(6, 24, (i, k) => [standX(i), 757 + k * 1500, 0]), top = POST - 20, low = top - 31, inn = OFF - 42, out = OFF + 42;
     const bend = (pts, rad) => {  /* round the corners of the bent rod */
       const v = pts.map(p => V(p[0], 0, p[1])), path = [v[0]];
       for (let i = 1; i < v.length - 1; i++) {
@@ -284,7 +283,7 @@ function start() {
       path.push(v[v.length - 1]);
       return path.slice(1).flatMap((p, i) => { const d = p.clone().sub(path[i]).normalize(); return [rod(path[i].clone().addScaledVector(d, -.8), p.clone().addScaledVector(d, .8), 5, 8)]; });
     };
-    const arm = merge(bend([[8, top - 18], [8, top], [inn, top], [inn, low], [out, low], [out, top], [out + 22, top], [out + 22, low + 5], [27, STRUT], [4, STRUT]], 10));
+    const arm = merge(bend([[8, top - 18], [8, top], [inn, top], [inn, low], [out, low], [out, top], [out + 24, top], [out + 24, low + 5], [27, STRUT], [4, STRUT]], 10));
     add(merge(pair(arm)), M.dark, at, g);
     add(merge([box(35, 35, POST, 0, 0, POST / 2)]), M.steel, at, g);
     add(merge([box(40, 40, 200, 0, 0, 100), ...[50, 150].flatMap(z => [rod(V(0, -29, z), V(0, 29, z), 4, 8), rod(V(0, -26, z), V(0, -20, z), 7.5, 6), rod(V(0, 20, z), V(0, 27, z), 7.5, 6)])]), M.clamp, at, g);
